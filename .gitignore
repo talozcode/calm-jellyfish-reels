@@ -5,3 +5,4 @@ logs/
 reels/*.mp4
 .skipped
 .venv/
+__pycache__/
