@@ -1,0 +1,42 @@
+name: Post a reel
+on:
+  # schedule OFF while the Mac posts (Tal 28/11/2026: "run it from the mac now, github when the budget is reset").
+  # To switch: unload the Mac job (see README), then restore the two lines below.
+  # schedule:
+  #   - cron: '30 17 * * *'   # every day 17:30 UTC: Europe evening, US East early afternoon, India late night (Tal 28/11: best time globally)
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'Upload but do not publish', type: boolean, default: false }
+permissions: { contents: write, issues: write }
+concurrency: { group: post, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the next reel from the release
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', REPO: '${{ github.repository }}' }
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 release.py fetch
+      - run: python3 post.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+      - name: Save the log
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
+          git add posted.json; git commit -m "posted $(date -u +%F)" && git push
+      - name: Remove the posted video from the release (Tal 28/11/2026: no need to keep it)
+        if: ${{ !inputs.dry_run }}
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', REPO: '${{ github.repository }}' }
+        run: python3 release.py delete-posted
+      - name: Ask for more reels when the bank runs low
+        if: ${{ !inputs.dry_run }}
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          left=$(cat .left 2>/dev/null || echo 99)
+          if [ "$left" = "7" ]; then gh issue create --title "Reel bank: 7 left" --body "About a week of reels left. Render the next batch."; fi

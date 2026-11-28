@@ -1,0 +1,51 @@
+"""Reel videos live as files on the GitHub release "reels", not in the repo (Tal 28/11/2026: no need to keep a video once it is posted).
+  python3 release.py upload         Mac: upload every queued, unposted reel that is not on the release yet (from the render folders)
+  python3 release.py fetch          GitHub: download the next queued reel into reels/
+  python3 release.py delete-posted  after a post: remove every posted reel from the release
+Env: GH_TOKEN (Actions: GITHUB_TOKEN; Mac: the talozcode token), REPO (owner/name, default talozcode/calm-jellyfish-reels).
+The master copies stay in the jellyfish project's media folders on the Mac."""
+import json, os, sys, urllib.request, urllib.error
+here = os.path.dirname(os.path.abspath(__file__))
+REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
+TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
+BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels')]
+load = lambda f, d: json.load(open(os.path.join(here, f))) if os.path.exists(os.path.join(here, f)) else d
+
+def api(method, url, body=None, ctype='application/json'):
+    h = {'Authorization': f'Bearer {TOKEN}', 'Accept': 'application/vnd.github+json'}
+    if body is not None: h['Content-Type'] = ctype
+    req = urllib.request.Request(url if url.startswith('http') else 'https://api.github.com' + url, data=body, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r: t = r.read(); return json.loads(t) if t else {}
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and method == 'GET': return None
+        raise SystemExit(f'{method} {url} -> {e.code} {e.read().decode()[:300]}')
+
+def release():
+    r = api('GET', f'/repos/{REPO}/releases/tags/{TAG}')
+    if r is None: r = api('POST', f'/repos/{REPO}/releases', json.dumps({'tag_name': TAG, 'name': 'Reel bank', 'body': 'Videos waiting to be posted. Each is removed once it is on Instagram.'}).encode())
+    r['assets'] = api('GET', f"/repos/{REPO}/releases/{r['id']}/assets?per_page=100") or []
+    return r
+
+queue, posted = load('queue.json', []), {p['file'] for p in load('posted.json', [])}
+todo = [q['file'] for q in queue if q['file'] not in posted]
+cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+if cmd == 'upload':
+    r = release(); have = {a['name'] for a in r['assets']}
+    for f in todo:
+        if f in have: continue
+        src = next((os.path.join(b, f) for b in BANKS if os.path.exists(os.path.join(b, f))), None)
+        if not src: print('not rendered yet:', f); continue
+        api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", open(src, 'rb').read(), 'video/mp4')
+        print('uploaded', f, os.path.getsize(src) // 1024, 'KB', flush=True)
+elif cmd == 'fetch':
+    if not todo: raise SystemExit('Reel bank is empty: render and upload a new batch (see README).')
+    f = todo[0]; a = next((a for a in release()['assets'] if a['name'] == f), None)
+    if not a: raise SystemExit(f'{f} is not on the release: run "python3 release.py upload" on the Mac.')
+    os.makedirs(os.path.join(here, 'reels'), exist_ok=True)
+    urllib.request.urlretrieve(a['browser_download_url'], os.path.join(here, 'reels', f))   # public repo: no auth needed
+    print('fetched', f, os.path.getsize(os.path.join(here, 'reels', f)) // 1024, 'KB')
+elif cmd == 'delete-posted':
+    for a in release()['assets']:
+        if a['name'] in posted: api('DELETE', f"/repos/{REPO}/releases/assets/{a['id']}"); print('removed from release', a['name'])
+else: raise SystemExit(__doc__)
