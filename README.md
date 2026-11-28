@@ -11,5 +11,15 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
 - On-screen line over seconds 0.3 to 5 of each 1 minute reel, rotating through captions.json "overlays" (lines 1 to 3 approved by Tal,
   4 to 8 added on his "add some few more"). Pictures in overlays/, made by make_overlays.py (Mac, Pillow, Iowan Old Style).
   post.py burns the picture in with ffmpeg at post time (needs ffmpeg; GitHub's ubuntu runner has it).
-- Mac launchd job runs under caffeinate -is so the Mac stays awake while posting. If the Mac is ASLEEP at 00:30 Bangkok the post goes
+- (superseded below: GitHub runs it now)
   out when it wakes; if it is SHUT DOWN the day is skipped (no double post later). GitHub Actions removes the Mac from the loop.
+
+## 28/11/2026 afternoon: GitHub runs it (repo public, fresh history)
+- Public repo = free Actions. Schedule: 11:30 and 17:30 UTC (2 a day, Tal). The Mac launchd job is UNLOADED: never run both.
+- Videos are NOT in git. They live on the release "reels"; `python3 release.py upload` (Mac) burns each reel's line in and uploads it.
+  Instagram fetches from the release link (video_url). Direct uploads over ~10 MB started failing on 28/11; the link works.
+  After a post the video is removed from the release (Tal: no need to keep it). Masters stay in ~/Projects/jellyfish-aquarium/media.
+- Gap rule: post.py skips if the last post was under MIN_GAP_HOURS ago (default 12, the workflow uses 5, run_mac.sh N>1 uses 2).
+- Extra runs from the Mac: `nohup caffeinate -is bash run_mac.sh 5 180 &` (5 posts, 3 h apart).
+- New batch: `LEN=60 BANK=2026-11-28-reels-60s python3 reels/make_bank.py FIRST LAST` in the jellyfish project, add to queue.json, `python3 release.py upload`.
+- The old private repo talozcode/calm-jellyfish-reels-old keeps the first history (has personal commit emails; keep private).
