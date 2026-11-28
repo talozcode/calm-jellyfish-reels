@@ -1,9 +1,8 @@
 name: Post a reel
 on:
-  # schedule OFF while the Mac posts (Tal 28/11/2026: "run it from the mac now, github when the budget is reset").
-  # To switch: unload the Mac job (see README), then restore the two lines below.
-  # schedule:
-  #   - cron: '30 17 * * *'   # every day 17:30 UTC: Europe evening, US East early afternoon, India late night (Tal 28/11: best time globally)
+  schedule:   # 2 a day (Tal 28/11/2026). GitHub only: the Mac job is unloaded; never run both.
+    - cron: '30 11 * * *'   # 11:30 UTC: Asia and India evening, Europe early afternoon
+    - cron: '30 17 * * *'   # 17:30 UTC: Europe evening, US East lunchtime
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Upload but do not publish', type: boolean, default: false }
@@ -20,6 +19,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          MIN_GAP_HOURS: '5'   # skips a slot that lands within 5 h of another post (e.g. an extra run from the Mac)
       - name: Save the log
         if: ${{ !inputs.dry_run }}
         run: |
