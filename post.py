@@ -18,6 +18,12 @@ def call(method, url, data=None, headers=None, body=None):
 queue, caps, posted = load('queue.json', []), load('captions.json', {}), load('posted.json', [])
 if str(caps.get('status', '')).startswith('DRAFT') and not DRY:
     print('Captions are still a draft (waiting for Tal). Nothing posted.'); sys.exit(0)
+# never two posts too close together (the Mac and GitHub can both post; Tal's extra runs pass MIN_GAP_HOURS=2)
+gap = float(os.environ.get('MIN_GAP_HOURS', '12'))
+if posted and not DRY:
+    import calendar; last = calendar.timegm(time.strptime(posted[-1]['at'], '%Y-%m-%d %H:%M UTC'))
+    if time.time() - last < gap * 3600:
+        print(f"Last post was at {posted[-1]['at']}, under {gap:g} h ago. Nothing posted."); open(os.path.join(here, '.skipped'), 'w').write('1'); sys.exit(0)
 done = {p['file'] for p in posted}
 todo = [q for q in queue if q['file'] not in done]
 if not todo: raise SystemExit('Reel bank is empty: render a new batch (see README).')
