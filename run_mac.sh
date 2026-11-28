@@ -10,7 +10,6 @@ set -a; . "$HOME/.config/claude-vault/calmjellyfish-instagram.env"; set +a
 for i in $(seq 1 "$N"); do
   echo "=== $(date '+%F %T') post $i of $N"
   git pull -q --rebase 2>&1 | tail -1   # GitHub may have posted too
-  /usr/bin/python3 sync_reels.py 90 || { echo "no reel ready"; exit 1; }
   /usr/bin/python3 post.py || { echo "post failed"; /usr/bin/osascript -e 'display notification "Reel post failed, see calm-jellyfish-reels/logs" with title "Calm Jellyfish"' ; exit 1; }
   git add posted.json && git commit -qm "posted $(date -u +%F)" >/dev/null && git push -q 2>&1 | tail -1
   /usr/bin/python3 release.py delete-posted   # Tal 28/11/2026: no need to keep a video once it is posted

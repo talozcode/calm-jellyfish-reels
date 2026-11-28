@@ -1,5 +1,5 @@
 """Post the next reel from the bank to Instagram @calm_jellyfish (runs daily on GitHub Actions).
-Upload is direct (resumable upload to rupload.facebook.com), so the videos never need public hosting.
+Instagram fetches each video from the public GitHub release (release.py).
 Env: IG_ACCESS_TOKEN, IG_USER_ID (repo secrets). DRY_RUN=1 does everything except the final publish.
 Files: queue.json (order, cover frame), captions.json (approved wording), posted.json (log, committed back by the workflow)."""
 import json, os, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
@@ -36,26 +36,16 @@ tags = caps['hashtag_sets'][n % len(caps['hashtag_sets'])]
 assert len(tags) <= 5
 caption = f"{first}\n\n{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
 
-path = os.path.join(here, 'reels', q['file'])
-# on-screen line over the first seconds (Tal 28/11/2026), rotating; the 15 s launch reels had none
+# Instagram fetches the reel from the public release (its on-screen line is already burned in by release.py upload)
+REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')
 overlay = None
-if caps.get('overlays') and q['file'] >= 'reel-031.mp4':
-    k = sum(1 for p in posted if p.get('overlay')) % len(caps['overlays'])
-    png = os.path.join(here, 'overlays', f'{k + 1:02d}.png'); overlay = caps['overlays'][k]
-    os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', q['file'])
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-framerate', '30', '-loop', '1', '-t', '6', '-i', png, '-filter_complex',
-        '[1:v]format=rgba,fade=t=in:st=0.3:d=0.8:alpha=1,fade=t=out:st=4.2:d=0.9:alpha=1[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]',
-        '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M',
-        '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
-    path = out; print('overlay', k + 1, overlay)
-size = os.path.getsize(path)
-c = call('POST', f'{API}/{U}/media', {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption,
+lines = caps.get('overlays') or []; order = [x['file'] for x in queue if x['file'] >= 'reel-031.mp4']
+if lines and q['file'] in order: overlay = lines[order.index(q['file']) % len(lines)]
+url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
+c = call('POST', f'{API}/{U}/media', {'media_type': 'REELS', 'video_url': url, 'caption': caption,
          'share_to_feed': 'true', 'thumb_offset': str(q.get('thumb_offset', 0)), 'audio_name': caps['audio_name'],
          'access_token': T})
-cid = c['id']; print('container', cid, q['file'], size // 1024, 'KB')
-up = call('POST', f'https://rupload.facebook.com/ig-api-upload/v24.0/{cid}', body=open(path, 'rb').read(),
-          headers={'Authorization': f'OAuth {T}', 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
-print('upload', up)
+cid = c['id']; print('container', cid, q['file'], 'line:', overlay)
 for i in range(60):
     st = call('GET', f'{API}/{cid}?' + urllib.parse.urlencode({'fields': 'status_code,status', 'access_token': T}))
     if st.get('status_code') == 'FINISHED': break

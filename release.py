@@ -1,10 +1,12 @@
 """Reel videos live as files on the GitHub release "reels", not in the repo (Tal 28/11/2026: no need to keep a video once it is posted).
-  python3 release.py upload         Mac: upload every queued, unposted reel that is not on the release yet (from the render folders)
+  python3 release.py upload         Mac: upload every queued, unposted reel that is not on the release yet (from the render folders),
+                                    with its on-screen line burned in. Instagram fetches each reel from the release link (direct uploads
+                                    over ~10 MB started failing on 28/11/2026; the link works at any size).
   python3 release.py fetch          GitHub: download the next queued reel into reels/
   python3 release.py delete-posted  after a post: remove every posted reel from the release
 Env: GH_TOKEN (Actions: GITHUB_TOKEN; Mac: the talozcode token), REPO (owner/name, default talozcode/calm-jellyfish-reels).
 The master copies stay in the jellyfish project's media folders on the Mac."""
-import json, os, sys, urllib.request, urllib.error
+import json, os, subprocess, sys, urllib.request, urllib.error
 here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
@@ -28,6 +30,22 @@ def release():
     return r
 
 queue, posted = load('queue.json', []), {p['file'] for p in load('posted.json', [])}
+caps = load('captions.json', {})
+def overlay_for(f):
+    """The on-screen line for a 1 minute reel: the reels from reel-031 on take the lines in turn (Tal 28/11/2026)."""
+    lines = caps.get('overlays') or []
+    order = [q['file'] for q in queue if q['file'] >= 'reel-031.mp4']
+    if not lines or f not in order: return None, None
+    k = order.index(f) % len(lines); return k, lines[k]
+def burn(src, f):
+    k, text = overlay_for(f)
+    if k is None: return src
+    os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', f)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '6', '-i', os.path.join(here, 'overlays', f'{k + 1:02d}.png'),
+        '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.8:alpha=1,fade=t=out:st=4.2:d=0.9:alpha=1[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]',
+        '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M',
+        '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
+    print('  line', k + 1, text); return out
 todo = [q['file'] for q in queue if q['file'] not in posted]
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'upload':
@@ -36,7 +54,9 @@ if cmd == 'upload':
         if f in have: continue
         src = next((os.path.join(b, f) for b in BANKS if os.path.exists(os.path.join(b, f))), None)
         if not src: print('not rendered yet:', f); continue
+        src = burn(src, f)
         api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", open(src, 'rb').read(), 'video/mp4')
+        if src.startswith(os.path.join(here, '.work')): os.remove(src)
         print('uploaded', f, os.path.getsize(src) // 1024, 'KB', flush=True)
 elif cmd == 'fetch':
     if not todo: raise SystemExit('Reel bank is empty: render and upload a new batch (see README).')
