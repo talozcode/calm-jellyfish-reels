@@ -56,8 +56,8 @@ if cmd == 'upload':
         if not src: print('not rendered yet:', f); continue
         src = burn(src, f)
         api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", open(src, 'rb').read(), 'video/mp4')
-        if src.startswith(os.path.join(here, '.work')): os.remove(src)
         print('uploaded', f, os.path.getsize(src) // 1024, 'KB', flush=True)
+        if src.startswith(os.path.join(here, '.work')): os.remove(src)
 elif cmd == 'fetch':
     if not todo: raise SystemExit('Reel bank is empty: render and upload a new batch (see README).')
     f = todo[0]; a = next((a for a in release()['assets'] if a['name'] == f), None)
