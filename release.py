@@ -11,6 +11,11 @@ here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
 BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels')]
+def finished(f):
+    """The master file, only once make_bank.py has listed it in bank.json (so a reel still encoding is never uploaded)."""
+    for b in BANKS:
+        bank = json.load(open(os.path.join(b, 'bank.json'))) if os.path.exists(os.path.join(b, 'bank.json')) else {}
+        if f[:-4] in bank and os.path.exists(os.path.join(b, f)): return os.path.join(b, f)
 load = lambda f, d: json.load(open(os.path.join(here, f))) if os.path.exists(os.path.join(here, f)) else d
 
 def api(method, url, body=None, ctype='application/json'):
@@ -52,12 +57,22 @@ if cmd == 'upload':
     r = release(); have = {a['name'] for a in r['assets']}
     for f in todo:
         if f in have: continue
-        src = next((os.path.join(b, f) for b in BANKS if os.path.exists(os.path.join(b, f))), None)
+        src = finished(f)
         if not src: print('not rendered yet:', f); continue
         src = burn(src, f)
         api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", open(src, 'rb').read(), 'video/mp4')
-        print('uploaded', f, os.path.getsize(src) // 1024, 'KB', flush=True)
+        print('uploaded', f, os.path.getsize(src) // 1024, 'KB', flush=True); have.add(f)
         if src.startswith(os.path.join(here, '.work')): os.remove(src)
+    # covers (Tal 28/11/2026: option C, the reel's own line): reel-NNN.jpg next to each 1 minute reel
+    for f in todo:
+        jpg = f[:-4] + '.jpg'; k, text = overlay_for(f)
+        if k is None or jpg in have or f not in have: continue
+        src = finished(f)
+        if not src: continue
+        out = os.path.join(here, '.work', jpg); os.makedirs(os.path.dirname(out), exist_ok=True)
+        subprocess.run([os.path.join(here, '.venv', 'bin', 'python'), os.path.join(here, 'make_cover.py'), src, text, out], check=True)
+        api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={jpg}", open(out, 'rb').read(), 'image/jpeg')
+        print('cover', jpg, text, flush=True); os.remove(out)
 elif cmd == 'fetch':
     if not todo: raise SystemExit('Reel bank is empty: render and upload a new batch (see README).')
     f = todo[0]; a = next((a for a in release()['assets'] if a['name'] == f), None)
@@ -67,5 +82,5 @@ elif cmd == 'fetch':
     print('fetched', f, os.path.getsize(os.path.join(here, 'reels', f)) // 1024, 'KB')
 elif cmd == 'delete-posted':
     for a in release()['assets']:
-        if a['name'] in posted: api('DELETE', f"/repos/{REPO}/releases/assets/{a['id']}"); print('removed from release', a['name'])
+        if a['name'] in posted or a['name'][:-4] + '.mp4' in posted: api('DELETE', f"/repos/{REPO}/releases/assets/{a['id']}"); print('removed from release', a['name'])
 else: raise SystemExit(__doc__)

@@ -4,3 +4,4 @@
 logs/
 reels/*.mp4
 .skipped
+.venv/

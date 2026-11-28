@@ -42,9 +42,15 @@ overlay = None
 lines = caps.get('overlays') or []; order = [x['file'] for x in queue if x['file'] >= 'reel-031.mp4']
 if lines and q['file'] in order: overlay = lines[order.index(q['file']) % len(lines)]
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
-c = call('POST', f'{API}/{U}/media', {'media_type': 'REELS', 'video_url': url, 'caption': caption,
-         'share_to_feed': 'true', 'thumb_offset': str(q.get('thumb_offset', 0)), 'audio_name': caps['audio_name'],
-         'access_token': T})
+params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
+          'audio_name': caps['audio_name'], 'access_token': T}
+cover = url[:-4] + '.jpg'   # the cover with the reel's line (Tal 28/11/2026: option C), when release.py made one
+try: has_cover = urllib.request.urlopen(urllib.request.Request(cover, method='HEAD'), timeout=30).status == 200
+except Exception: has_cover = False
+if has_cover: params['cover_url'] = cover
+else: params['thumb_offset'] = str(q.get('thumb_offset', 0))
+print('cover', cover if has_cover else 'none (frame at thumb_offset)')
+c = call('POST', f'{API}/{U}/media', params)
 cid = c['id']; print('container', cid, q['file'], 'line:', overlay)
 for i in range(60):
     st = call('GET', f'{API}/{cid}?' + urllib.parse.urlencode({'fields': 'status_code,status', 'access_token': T}))
