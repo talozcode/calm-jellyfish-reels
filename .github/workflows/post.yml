@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
           git add posted.json; git commit -m "posted $(date -u +%F)" && git push
-      - name: Remove the posted video from the release (Tal 28/11/2026: no need to keep it)
+      - name: Remove the posted video from the release (Tal 28/11/2026, no need to keep it)
         if: ${{ !inputs.dry_run }}
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', REPO: '${{ github.repository }}' }
         run: python3 release.py delete-posted
