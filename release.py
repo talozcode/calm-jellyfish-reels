@@ -3,6 +3,7 @@
                                     with its on-screen line burned in. Instagram fetches each reel from the release link (direct uploads
                                     over ~10 MB started failing on 28/11/2026; the link works at any size).
   python3 release.py fetch          GitHub: download the next queued reel into reels/
+  python3 release.py reburn         Mac: burn the lines again into every queued reel on the release and replace it
   python3 release.py delete-posted  after a post: remove every posted reel from the release
 Env: GH_TOKEN (Actions: GITHUB_TOKEN; Mac: the talozcode token), REPO (owner/name, default talozcode/calm-jellyfish-reels).
 The master copies stay in the jellyfish project's media folders on the Mac."""
@@ -46,8 +47,12 @@ def burn(src, f):
     k, text = overlay_for(f)
     if k is None: return src
     os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', f)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '6', '-i', os.path.join(here, 'overlays', f'{k + 1:02d}.png'),
-        '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.8:alpha=1,fade=t=out:st=4.2:d=0.9:alpha=1[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]',
+    # Tal 28/11/2026 "do the follow up": the follow line fades in at 52 s and stays to the end (the opening line is back as the reel loops)
+    follow = os.path.join(here, 'overlays', 'follow.png'); fx = '[0:v][o]overlay=0:0:eof_action=pass'
+    extra = ['-framerate', '30', '-loop', '1', '-t', '9', '-i', follow] if os.path.exists(follow) else []
+    if extra: fx = '[2:v]format=rgba,setpts=PTS+51/TB,fade=t=in:st=52:d=1.2:alpha=1[f];' + fx + '[a];[a][f]overlay=0:0:eof_action=pass'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '6', '-i', os.path.join(here, 'overlays', f'{k + 1:02d}.png'), *extra,
+        '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.8:alpha=1,fade=t=out:st=4.2:d=0.9:alpha=1[o];' + fx + ',format=yuv420p[v]',
         '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M',
         '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
     print('  line', k + 1, text); return out
@@ -73,6 +78,16 @@ if cmd == 'upload':
         subprocess.run([os.path.join(here, '.venv', 'bin', 'python'), os.path.join(here, 'make_cover.py'), src, text, out], check=True)
         api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={jpg}", open(out, 'rb').read(), 'image/jpeg')
         print('cover', jpg, text, flush=True); os.remove(out)
+elif cmd == 'reburn':   # Tal 28/11/2026: put the follow line on the reels already waiting on the release, next to post first
+    r = release(); assets = {a['name']: a for a in r['assets']}
+    for f in todo:
+        if f not in assets or overlay_for(f)[0] is None: continue
+        src = finished(f)
+        if not src: continue
+        out = burn(src, f)
+        api('DELETE', f"/repos/{REPO}/releases/assets/{assets[f]['id']}")
+        api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", open(out, 'rb').read(), 'video/mp4')
+        print('reburned', f, os.path.getsize(out) // 1024, 'KB', flush=True); os.remove(out)
 elif cmd == 'fetch':
     if not todo: raise SystemExit('Reel bank is empty: render and upload a new batch (see README).')
     f = todo[0]; a = next((a for a in release()['assets'] if a['name'] == f), None)

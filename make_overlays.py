@@ -9,9 +9,12 @@ here = os.path.dirname(os.path.abspath(__file__))
 lines = json.load(open(os.path.join(here, 'captions.json')))['overlays']
 font = ImageFont.truetype('/System/Library/Fonts/Supplemental/Iowan Old Style.ttc', 70, index=0)
 W, H, CY = 1080, 1920, 470          # text centred around 24% from the top: clear of Instagram's top bar and bottom caption
-for i, text in enumerate(lines, 1):
+caps = json.load(open(os.path.join(here, 'captions.json')))
+lines = [(f'{i:02d}', t) for i, t in enumerate(lines, 1)] + ([('follow', caps['follow_line'])] if caps.get('follow_line') else [])
+for i, text in lines:
     words = text.split()            # one line if it fits, else the two-line split with the most even widths (no orphan words)
-    if font.getlength(text) <= 860: rows = [text]
+    if '\n' in text: rows = text.split('\n')   # a line with its own break
+    elif font.getlength(text) <= 860: rows = [text]
     else: rows = min(([' '.join(words[:k]), ' '.join(words[k:])] for k in range(1, len(words))), key=lambda r: max(font.getlength(x) for x in r))
     img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d, ds = ImageDraw.Draw(img), ImageDraw.Draw(shadow)
@@ -21,4 +24,4 @@ for i, text in enumerate(lines, 1):
         ds.text((x, y + 3), row, font=font, fill=(0, 10, 25, 200))
         d.text((x, y), row, font=font, fill=(232, 245, 252, 255))
     out = Image.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(10)), img)
-    out.save(os.path.join(here, 'overlays', f'{i:02d}.png')); print(f'{i:02d}', rows)
+    out.save(os.path.join(here, 'overlays', f'{i}.png')); print(i, rows)

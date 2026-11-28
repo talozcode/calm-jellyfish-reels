@@ -34,7 +34,8 @@ lines = caps['first_lines'][q['kind']]
 first = lines[(n // 2) % len(lines)] if q['kind'] == 'closeup' else lines[n % len(lines)]
 tags = caps['hashtag_sets'][n % len(caps['hashtag_sets'])]
 assert len(tags) <= 5
-caption = f"{first}\n\n{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
+follow = (caps.get('follow_caption', '') + '\n\n') if caps.get('follow_caption') else ''   # Tal 28/11/2026: "do the follow up"
+caption = f"{first}\n\n{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
 
 # Instagram fetches the reel from the public release (its on-screen line is already burned in by release.py upload)
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')
