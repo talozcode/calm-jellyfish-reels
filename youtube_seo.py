@@ -31,7 +31,18 @@ for key, (name, about) in seo['playlists'].items():
         pls[key] = r['id']; print('playlist', name, r['id'])
 json.dump(pls, open(os.path.join(here, 'yt_playlists.json'), 'w'), indent=1)
 
-# videos already up
+# videos already up (their descriptions also link the newest public long video, as new Shorts do)
+import calendar, time
+def latest_long():
+    best = None
+    for e in load('yt_long.json', []):
+        pa = e.get('publish_at') or e.get('at', '').replace(' UTC', ':00Z').replace(' ', 'T')
+        try: t = calendar.timegm(time.strptime(pa[:19], '%Y-%m-%dT%H:%M:%S'))
+        except Exception: continue
+        if t <= time.time() and (best is None or t > best[0]): best = (t, e['url'])
+    return best[1] if best else None
+LONG = latest_long()
+withlong = lambda d: d.replace('\n\nSubscribe to', f'\n\nWatch the full hour: {LONG}\n\nSubscribe to', 1) if LONG else d
 couple_order = [x['file'] for x in queue if x['file'].startswith('couple-')]
 for k, e in enumerate(ytlog):
     if e['file'] in couple_order:
@@ -41,7 +52,7 @@ for k, e in enumerate(ytlog):
     else:
         i = k % len(seo['short_titles']); title, desc, key = seo['short_titles'][i] + ' #shorts', seo['short_description'], 'shorts'
         loc = {l: {'title': (v['short_titles'][i] + ' #shorts')[:100], 'description': v['short_description']} for l, v in seo['langs'].items()}
-    api('PUT', 'videos?part=snippet,localizations', {'id': e['id'], 'snippet': {'title': title[:100], 'description': desc, 'tags': seo['tags'],
+    api('PUT', 'videos?part=snippet,localizations', {'id': e['id'], 'snippet': {'title': title[:100], 'description': withlong(desc), 'tags': seo['tags'],
         'categoryId': '15', 'defaultLanguage': 'en'}, 'localizations': loc})
     have = api('GET', f"playlistItems?part=snippet&playlistId={pls[key]}&maxResults=50")
     if e['id'] not in {it['snippet']['resourceId']['videoId'] for it in have.get('items', [])}:
