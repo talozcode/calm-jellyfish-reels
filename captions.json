@@ -20,20 +20,20 @@
    "jellyfish",
    "relaxingvideo",
    "calmingvideo",
-   "aquarium",
+   "mindfulness",
    "ambientmusic"
   ],
   [
    "jellyfish",
    "jellyfishaquarium",
-   "relaxation",
+   "mindfulmoments",
    "stressrelief",
    "deepsea"
   ],
   [
    "jellyfish",
    "calm",
-   "satisfyingvideo",
+   "meditation",
    "oceanlife",
    "meditationmusic"
   ],
@@ -41,8 +41,22 @@
    "jellyfish",
    "relaxingmusic",
    "sleepvideo",
-   "underwater",
+   "mindfulness",
    "anxietyrelief"
+  ],
+  [
+   "jellyfish",
+   "breathe",
+   "mindfulnessmeditation",
+   "selfcare",
+   "underwater"
+  ],
+  [
+   "jellyfish",
+   "mindfulmoments",
+   "relaxation",
+   "calmingvideo",
+   "aquarium"
   ]
  ],
  "overlays": [
@@ -58,5 +72,6 @@
  "overlays_status": "Lines 1 to 3 APPROVED by Tal 28/11/2026; 4 to 8 added on his \"add some few more\", shown to him 28/11",
  "follow_line": "Follow for a calm minute,\nevery day",
  "follow_caption": "Follow @calm_jellyfish for a calm minute, every day.",
- "follow_status": "Tal 28/11/2026: \"do the follow up\" (on-screen line from 52 s to the end, plus the caption line after the first line)"
+ "follow_status": "Tal 28/11/2026: \"do the follow up\" (on-screen line from 52 s to the end, plus the caption line after the first line)",
+ "hashtag_status": "Tal 29/11/2026: \"add some mindfulness hashtags\". Instagram allows 5 per post, so mindfulness tags replace some of the old ones."
 }
