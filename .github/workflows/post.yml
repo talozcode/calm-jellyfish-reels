@@ -19,6 +19,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           MIN_GAP_HOURS: '1.5'   # the Mac starts this every 2 h on time; a late GitHub backup run within 1.5 h of a post skips
+      - name: ffmpeg for the YouTube upscale (installed only if the machine lacks it)
+        if: ${{ !inputs.dry_run }}
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Same reel to YouTube as a Short at 11, 17 and 23 UTC (Tal 29/11/2026)
         if: ${{ !inputs.dry_run }}
         continue-on-error: true   # a YouTube problem must never stop Instagram or the clean-up
