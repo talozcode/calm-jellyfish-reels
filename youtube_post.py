@@ -35,6 +35,19 @@ else:
     loc = {l: {'title': (v['short_titles'][i] + ' #shorts')[:100], 'description': v['short_description']} for l, v in seo['langs'].items()}
     playlist = 'shorts'
 title = title[:100]
+# Shorts lead to the long videos (what grows a channel like this): link the newest long video that is already public
+def latest_long():
+    import calendar
+    best = None
+    for e in load('yt_long.json', []):
+        pa = e.get('publish_at') or e.get('at', '').replace(' UTC', ':00Z').replace(' ', 'T')
+        try: t = calendar.timegm(time.strptime(pa[:19], '%Y-%m-%dT%H:%M:%S'))
+        except Exception: continue
+        if t <= time.time() and (best is None or t > best[0]): best = (t, e['url'])
+    return best[1] if best else None
+LONG = latest_long()
+if LONG:
+    desc = desc.replace('\n\nSubscribe to', f'\n\nWatch the full hour: {LONG}\n\nSubscribe to', 1)
 
 def form(url, data):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode(data).encode()), timeout=60))

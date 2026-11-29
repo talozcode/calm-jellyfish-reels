@@ -57,6 +57,13 @@ if pls.get('long'):
             {'snippet': {'playlistId': pls['long'], 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}).encode(), headers={**A, 'Content-Type': 'application/json'}), timeout=60)
         print('added to playlist long')
     except urllib.error.HTTPError as e: print('playlist add failed', e.code)
+if not os.environ.get('PUBLISH_AT'):   # the newest public long video is the channel trailer for new visitors
+    try:
+        ch = json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=brandingSettings&mine=true', headers=A)))['items'][0]
+        b = ch['brandingSettings']; b.setdefault('channel', {})['unsubscribedTrailer'] = vid
+        urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=brandingSettings', method='PUT',
+            data=json.dumps({'id': ch['id'], 'brandingSettings': b}).encode(), headers={**A, 'Content-Type': 'application/json'})); print('channel trailer set')
+    except urllib.error.HTTPError as e: print('trailer not set', e.code, e.read().decode()[:200])
 log.append({'id': vid, 'url': f'https://youtube.com/watch?v={vid}', 'title': title, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
             'release': os.environ.get('TAG', ''), 'hours': HOURS, 'publish_at': os.environ.get('PUBLISH_AT', '')})
 json.dump(log, open(os.path.join(here, 'yt_long.json'), 'w'), indent=1, ensure_ascii=False)
