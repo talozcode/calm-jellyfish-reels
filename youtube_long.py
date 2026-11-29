@@ -10,7 +10,9 @@ def fit(t):   # keep titles within YouTube's 100 characters by dropping the "scr
     if len(t) <= 100: return t
     parts = t.split(' • ')
     return ' • '.join(parts[:1] + parts[2:])[:100] if len(parts) == 3 else t[:100]
-title = fit(seo['long_title'].format(hours=HOURS))
+VARIANT = int(os.environ.get('VARIANT', '0') or 0)
+variants = seo.get('long_title_variants') or [seo['long_title']]
+title = fit(variants[VARIANT % len(variants)].format(hours=HOURS))   # rotating English titles; translations use the main one
 desc = seo['long_description'].format(length=LENGTH)
 loc = {l: {'title': fit(v['long_title'].format(hours=v['hours'].get(HOURS, HOURS))), 'description': v['long_description'].format(length=v['lengths'].get(LENGTH, LENGTH))}
        for l, v in seo['langs'].items() if 'long_title' in v}
@@ -21,6 +23,8 @@ A = {'Authorization': 'Bearer ' + tok}
 path = os.environ['VIDEO']; size = os.path.getsize(path)
 meta = {'snippet': {'title': title, 'description': desc, 'tags': seo['long_tags'], 'categoryId': '15', 'defaultLanguage': 'en'},
         'localizations': loc, 'status': {'privacyStatus': os.environ.get('PRIVACY', 'public'), 'selfDeclaredMadeForKids': False, 'embeddable': True}}
+if os.environ.get('PUBLISH_AT'):   # publish later at this time (YouTube needs the video private until then)
+    meta['status']['privacyStatus'] = 'private'; meta['status']['publishAt'] = os.environ['PUBLISH_AT']
 r = urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',
     data=json.dumps(meta).encode(), headers={**A, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': str(size),
     'X-Upload-Content-Type': 'video/mp4'}), timeout=60)
@@ -54,5 +58,5 @@ if pls.get('long'):
         print('added to playlist long')
     except urllib.error.HTTPError as e: print('playlist add failed', e.code)
 log.append({'id': vid, 'url': f'https://youtube.com/watch?v={vid}', 'title': title, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
-            'release': os.environ.get('TAG', ''), 'hours': HOURS})
+            'release': os.environ.get('TAG', ''), 'hours': HOURS, 'publish_at': os.environ.get('PUBLISH_AT', '')})
 json.dump(log, open(os.path.join(here, 'yt_long.json'), 'w'), indent=1, ensure_ascii=False)

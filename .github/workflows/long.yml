@@ -9,6 +9,8 @@ on:
       hours: { description: 'Length for the title', default: '1 Hour' }
       length: { description: 'Length for the description', default: 'one hour' }
       privacy: { description: 'public, unlisted or private', default: 'public' }
+      publish_at: { description: 'Publish later at (UTC, 2026-12-01T14:00:00Z); empty = now', default: '' }
+      variant: { description: 'Title variant number', default: '0' }
 permissions: { contents: write }
 concurrency: { group: long, cancel-in-progress: false }
 jobs:
@@ -44,6 +46,8 @@ jobs:
           LENGTH: ${{ inputs.length }}
           PRIVACY: ${{ inputs.privacy }}
           TAG: ${{ inputs.tag }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          VARIANT: ${{ inputs.variant }}
       - name: Save the log
         run: |
           git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
