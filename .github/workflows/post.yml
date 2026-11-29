@@ -10,7 +10,7 @@ concurrency: { group: post, cancel-in-progress: false }
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: python3 post.py
@@ -28,7 +28,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_HOURS: '11,17,23'
-          PRIVACY: ${{ vars.YT_PRIVACY || 'unlisted' }}   # unlisted until Tal approves the wording; then repo variable YT_PRIVACY=public
+          PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}   # Tal approved the wording 29/11/2026
       - name: Save the log
         if: ${{ !inputs.dry_run }}
         run: |

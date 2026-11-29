@@ -35,5 +35,5 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
 - youtube_post.py uploads the reel Instagram just posted, as a Short, at 11, 17 and 23 UTC (inside post.yml, before the clean-up).
   Title = the reel's Instagram first line + #shorts; description: subscribe line, site link, 4 tags + #shorts. Log: yt_posted.json.
 - Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (from ~/.config/claude-vault/calmjellyfish-youtube.env, made by youtube_auth.py).
-- Privacy: repo variable YT_PRIVACY (unset = unlisted, until Tal approves the wording; then set it to public).
+- Privacy: public (Tal approved the wording 29/11/2026); repo variable YT_PRIVACY overrides. Each Short is upscaled to 1440x2560 before upload (YouTube then streams 1440p at ~4.7 Mbps instead of 1080p at ~1.5).
 - First test 29/11: reel-043 unlisted, https://youtube.com/shorts/IBlpnLKyK_M (not forced private by Google).

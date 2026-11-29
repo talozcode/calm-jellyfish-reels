@@ -35,6 +35,14 @@ tok = form('https://oauth2.googleapis.com/token', {'client_id': os.environ['YT_C
 A = {'Authorization': 'Bearer ' + tok}
 
 video = open(os.environ['LOCAL'], 'rb').read() if os.environ.get('LOCAL') else urllib.request.urlopen(f'https://github.com/{REPO}/releases/download/reels/{FILE}', timeout=300).read()
+# Tal 29/11/2026 "can quality be better?": YouTube gives 1440p uploads a much better stream (test: 1440p VP9 4.7 Mbps vs 1080p
+# about 1.3 to 1.9 Mbps for the same reel), so upscale to 1440x2560 before upload. UPSCALE=0 uploads the file as it is.
+if os.environ.get('UPSCALE', '1') != '0':
+    import subprocess, tempfile
+    d = tempfile.mkdtemp(); src, dst = os.path.join(d, 'in.mp4'), os.path.join(d, 'out.mp4'); open(src, 'wb').write(video)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=1440:2560:flags=lanczos,format=yuv420p', '-c:v', 'libx264',
+                    '-profile:v', 'high', '-preset', 'medium', '-crf', '15', '-c:a', 'copy', '-movflags', '+faststart', dst], check=True)
+    video = open(dst, 'rb').read(); print('upscaled to 1440x2560,', round(len(video) / 1e6), 'MB')
 meta = {'snippet': {'title': title, 'description': desc, 'tags': ['jellyfish', 'relaxing', 'calm', 'aquarium', 'meditation', 'sleep', 'shorts'],
                     'categoryId': '15', 'defaultLanguage': 'en'},
         'status': {'privacyStatus': os.environ.get('PRIVACY', 'public'), 'selfDeclaredMadeForKids': False, 'embeddable': True}}
