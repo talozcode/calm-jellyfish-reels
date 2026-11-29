@@ -2,7 +2,7 @@ name: Render test (can GitHub render the aquarium?)
 on: { workflow_dispatch: { inputs: { width: { default: '1920' }, height: { default: '1080' } } } }
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
