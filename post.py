@@ -27,12 +27,20 @@ if posted and not DRY:
 done = {p['file'] for p in posted}
 todo = [q for q in queue if q['file'] not in done]
 if not todo: raise SystemExit('Reel bank is empty: render a new batch (see README).')
-q = todo[0]; n = len(posted)
+def on_release(f):   # Tal 29/11/2026: a reel still rendering must not block posting; take the next one that is uploaded
+    try: return urllib.request.urlopen(urllib.request.Request(f"https://github.com/{os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')}/releases/download/reels/{f}", method='HEAD'), timeout=30).status == 200
+    except Exception: return False
+q = next((x for x in todo[:15] if on_release(x['file'])), todo[0]); n = len(posted)
+if q is not todo[0]: print('not uploaded yet, skipped for now:', ', '.join(x['file'] for x in todo[:todo.index(q)]))
 
 # caption: searchable first line (rotates within the reel's kind), the site line, up to 5 hashtags (rotating sets)
 lines = caps['first_lines'][q['kind']]
 first = lines[(n // 2) % len(lines)] if q['kind'] == 'closeup' else lines[n % len(lines)]
 tags = caps['hashtag_sets'][n % len(caps['hashtag_sets'])]
+couple_order = [x['file'] for x in queue if x['file'].startswith('couple-')]   # couple reels (Tal 29/11/2026): the line is the first line
+if q['file'] in couple_order:
+    first = caps['couple_lines'][couple_order.index(q['file']) % len(caps['couple_lines'])]
+    tags = caps['couple_hashtags'][n % len(caps['couple_hashtags'])]
 assert len(tags) <= 5
 follow = (caps.get('follow_caption', '') + '\n\n') if caps.get('follow_caption') else ''   # Tal 28/11/2026: "do the follow up"
 caption = f"{first}\n\n{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
@@ -42,6 +50,7 @@ REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')
 overlay = None
 lines = caps.get('overlays') or []; order = [x['file'] for x in queue if x['file'] >= 'reel-031.mp4']
 if lines and q['file'] in order: overlay = lines[order.index(q['file']) % len(lines)]
+if q['file'] in couple_order: overlay = first
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
 params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
           'audio_name': caps['audio_name'], 'access_token': T}

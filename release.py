@@ -11,7 +11,7 @@ import json, os, subprocess, sys, urllib.request, urllib.error
 here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
-BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels')]
+BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s')]
 def finished(f):
     """The master file, only once make_bank.py has listed it in bank.json (so a reel still encoding is never uploaded)."""
     for b in BANKS:
@@ -43,23 +43,27 @@ queue, posted = load('queue.json', []), {p['file'] for p in load('posted.json', 
 caps = load('captions.json', {})
 def overlay_for(f):
     """The on-screen line for a 1 minute reel: the reels from reel-031 on take the lines in turn (Tal 28/11/2026)."""
+    if f.startswith('couple-'):   # couple reels (Tal 29/11/2026): their own approved lines, overlays/couple-NN.png
+        cl = caps.get('couple_lines') or []; corder = [q['file'] for q in queue if q['file'].startswith('couple-')]
+        if not cl or f not in corder: return None, None
+        k = corder.index(f) % len(cl); return os.path.join(here, 'overlays', f'couple-{k + 1:02d}.png'), cl[k]
     lines = caps.get('overlays') or []
     order = [q['file'] for q in queue if q['file'] >= 'reel-031.mp4']
     if not lines or f not in order: return None, None
-    k = order.index(f) % len(lines); return k, lines[k]
+    k = order.index(f) % len(lines); return os.path.join(here, 'overlays', f'{k + 1:02d}.png'), lines[k]
 def burn(src, f):
-    k, text = overlay_for(f)
-    if k is None: return src
+    png, text = overlay_for(f)
+    if png is None: return src
     os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', f)
     # Tal 28/11/2026 "do the follow up": the follow line fades in at 52 s and stays to the end (the opening line is back as the reel loops)
     follow = os.path.join(here, 'overlays', 'follow.png'); fx = '[0:v][o]overlay=0:0:eof_action=pass'
     extra = ['-framerate', '30', '-loop', '1', '-t', '9', '-i', follow] if os.path.exists(follow) else []
     if extra: fx = '[2:v]format=rgba,setpts=PTS+51/TB,fade=t=in:st=52:d=1.2:alpha=1[f];' + fx + '[a];[a][f]overlay=0:0:eof_action=pass'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '6', '-i', os.path.join(here, 'overlays', f'{k + 1:02d}.png'), *extra,
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '6', '-i', png, *extra,
         '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.8:alpha=1,fade=t=out:st=4.2:d=0.9:alpha=1[o];' + fx + ',format=yuv420p[v]',
         '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M',
         '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
-    print('  line', k + 1, text); return out
+    print('  line', os.path.basename(png), text); return out
 todo = [q['file'] for q in queue if q['file'] not in posted]
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'upload':

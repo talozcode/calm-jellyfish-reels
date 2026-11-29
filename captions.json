@@ -73,5 +73,41 @@
  "follow_line": "Follow for a calm minute,\nevery day",
  "follow_caption": "Follow @calm_jellyfish for a calm minute, every day.",
  "follow_status": "Tal 28/11/2026: \"do the follow up\" (on-screen line from 52 s to the end, plus the caption line after the first line)",
- "hashtag_status": "Tal 29/11/2026: \"add some mindfulness hashtags\". Instagram allows 5 per post, so mindfulness tags replace some of the old ones."
+ "hashtag_status": "Tal 29/11/2026: \"add some mindfulness hashtags\". Instagram allows 5 per post, so mindfulness tags replace some of the old ones.",
+ "couple_lines": [
+  "Send this to your soulmate",
+  "You and me",
+  "Send this to your person",
+  "Us, drifting through life together",
+  "Send this to your best friend",
+  "Me and you, always",
+  "Floating through life with you",
+  "Send this to the one you'd drift with",
+  "Two of us, side by side",
+  "Never drifting apart"
+ ],
+ "couple_status": "APPROVED by Tal 29/11/2026 (\"yes to the couple lines, start posting them\"). Couple reels: 2 a day; the line is burned in and is also the caption first line.",
+ "couple_hashtags": [
+  [
+   "jellyfish",
+   "couplegoals",
+   "soulmate",
+   "relaxingvideo",
+   "mindfulness"
+  ],
+  [
+   "jellyfish",
+   "bestfriends",
+   "bff",
+   "calmingvideo",
+   "mindfulmoments"
+  ],
+  [
+   "jellyfish",
+   "love",
+   "couple",
+   "relaxation",
+   "oceanlife"
+  ]
+ ]
 }
