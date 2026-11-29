@@ -41,3 +41,8 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
   youtube_seo.py applies it to the channel and to every video already up; youtube_post.py uses it for new Shorts and adds each
   to its playlist (yt_playlists.json). Channel banner/description: youtube_channel.py [banner.jpg].
 - Long videos: Tal asked whether they can be made on GitHub instead of the Mac; tools/render_test.mjs + render-test.yml measure it.
+- Long videos (29/11): long_video.sh (Mac records in real time, GitHub long.yml joins, upscales, uploads; PUBLISH_AT schedules,
+  VARIANT picks the title, SETUP the scene; one recording at a time via /tmp/calm-jellyfish-recording.lock).
+  Nightly: launchd com.calmjellyfish.long-video runs long_nightly.sh Mon/Wed/Fri 01:30 (skips on battery), publishes 14:00 UTC same day.
+  Growth: Shorts link the newest public long video; the newest long video published "now" becomes the channel trailer;
+  channel home has sections for the three playlists.
