@@ -32,7 +32,11 @@ def api(method, url, body=None, ctype='application/json'):
 def release():
     r = api('GET', f'/repos/{REPO}/releases/tags/{TAG}')
     if r is None: r = api('POST', f'/repos/{REPO}/releases', json.dumps({'tag_name': TAG, 'name': 'Reel bank', 'body': 'Videos waiting to be posted. Each is removed once it is on Instagram.'}).encode())
-    r['assets'] = api('GET', f"/repos/{REPO}/releases/{r['id']}/assets?per_page=100") or []
+    r['assets'] = []   # every page: the release holds more than 100 files once stories are on it
+    for page in range(1, 20):
+        got = api('GET', f"/repos/{REPO}/releases/{r['id']}/assets?per_page=100&page={page}") or []
+        r['assets'] += got
+        if len(got) < 100: break
     return r
 
 queue, posted = load('queue.json', []), {p['file'] for p in load('posted.json', [])}

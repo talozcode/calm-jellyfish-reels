@@ -42,6 +42,11 @@ print('published story', pub['id'], '|', len(todo) - 1, 'stories left')
 tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
 h = {'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}
 rel = json.loads(urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{REPO}/releases/tags/reels', headers=h)).read())
-for a in json.loads(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/{rel['id']}/assets?per_page=100", headers=h)).read()):
+assets = []
+for page in range(1, 20):   # every page: more than 100 files on the release
+    got = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/{rel['id']}/assets?per_page=100&page={page}", headers=h)).read())
+    assets += got
+    if len(got) < 100: break
+for a in assets:
     if a['name'] == s['file']:
         urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/assets/{a['id']}", headers=h, method='DELETE')); print('removed from release', s['file'])
