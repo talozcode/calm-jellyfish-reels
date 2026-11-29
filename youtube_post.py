@@ -19,14 +19,22 @@ if not FILE:
     FILE = posted[-1]['file']
 if FILE in {y['file'] for y in ytlog}: print(FILE, 'is already on YouTube.'); sys.exit(0)
 
-# title and description from the Instagram caption (posted) or, for a file not yet on Instagram, from its first line rule
-ig = next((p for p in reversed(posted) if p['file'] == FILE), None)
-if ig: first, tags = ig['caption'].split('\n')[0], [w[1:] for w in ig['caption'].split() if w.startswith('#')]
+# SEO wording (Tal 29/11/2026 "SEO ok"): yt_seo.json. Titles rotate, keyword first; couple reels keep their line.
+seo = load('yt_seo.json', {})
+queue = load('queue.json', [])
+couple_order = [x['file'] for x in queue if x['file'].startswith('couple-')]
+k = len(ytlog)
+if FILE in couple_order:
+    line = caps['couple_lines'][couple_order.index(FILE) % len(caps['couple_lines'])]
+    title = f"{line} {seo['couple_suffix']} #shorts"; desc = seo['couple_description']
+    loc = {l: {'title': f"{line} {v['couple_suffix']} #shorts"[:100], 'description': v['short_description']} for l, v in seo['langs'].items()}
+    playlist = 'couple'
 else:
-    first, tags = caps['first_lines']['tank'][len(ytlog) % len(caps['first_lines']['tank'])], caps['hashtag_sets'][len(ytlog) % len(caps['hashtag_sets'])]
-title = (first.rstrip('.') + ' #shorts')[:100]
-desc = (f"{first}\n\nSubscribe to @calm_jellyfish for a calm minute, every day.\n\n"
-        f"The full live aquarium is free at https://calmjellyfish.com\n\n" + ' '.join('#' + t for t in tags[:4] + ['shorts']))
+    i = k % len(seo['short_titles'])
+    title = seo['short_titles'][i] + ' #shorts'; desc = seo['short_description']
+    loc = {l: {'title': (v['short_titles'][i] + ' #shorts')[:100], 'description': v['short_description']} for l, v in seo['langs'].items()}
+    playlist = 'shorts'
+title = title[:100]
 
 def form(url, data):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode(data).encode()), timeout=60))
@@ -43,17 +51,25 @@ if os.environ.get('UPSCALE', '1') != '0':
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=1440:2560:flags=lanczos,format=yuv420p', '-c:v', 'libx264',
                     '-profile:v', 'high', '-preset', 'medium', '-crf', '15', '-c:a', 'copy', '-movflags', '+faststart', dst], check=True)
     video = open(dst, 'rb').read(); print('upscaled to 1440x2560,', round(len(video) / 1e6), 'MB')
-meta = {'snippet': {'title': title, 'description': desc, 'tags': ['jellyfish', 'relaxing', 'calm', 'aquarium', 'meditation', 'sleep', 'shorts'],
-                    'categoryId': '15', 'defaultLanguage': 'en'},
+meta = {'snippet': {'title': title, 'description': desc, 'tags': seo['tags'], 'categoryId': '15', 'defaultLanguage': 'en'},
+        'localizations': loc,
         'status': {'privacyStatus': os.environ.get('PRIVACY', 'public'), 'selfDeclaredMadeForKids': False, 'embeddable': True}}
 try:
-    r = urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    r = urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',
         data=json.dumps(meta).encode(), headers={**A, 'Content-Type': 'application/json; charset=UTF-8',
         'X-Upload-Content-Length': str(len(video)), 'X-Upload-Content-Type': 'video/mp4'}), timeout=60)
     session = r.headers['Location']
     v = json.load(urllib.request.urlopen(urllib.request.Request(session, data=video, method='PUT', headers={'Content-Type': 'video/mp4'}), timeout=900))
 except urllib.error.HTTPError as e: raise SystemExit(f'YouTube upload failed: {e.code} {e.read().decode()[:600]}')
 vid = v['id']
+# add it to its playlist (ids in yt_playlists.json, made by youtube_seo.py)
+pl = load('yt_playlists.json', {}).get(playlist)
+if pl:
+    try:
+        urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet', data=json.dumps(
+            {'snippet': {'playlistId': pl, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}).encode(), headers={**A, 'Content-Type': 'application/json'}), timeout=60)
+        print('added to playlist', playlist)
+    except urllib.error.HTTPError as e: print('playlist add failed', e.code, e.read().decode()[:200])
 # what YouTube actually did with it (a new app's uploads can be held as private until Google reviews the app)
 time.sleep(5)
 st = json.load(urllib.request.urlopen(urllib.request.Request(f'https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}', headers=A), timeout=60))

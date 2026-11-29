@@ -2,13 +2,7 @@
 Usage: python3 youtube_channel.py [banner.jpg]   (env from ~/.config/claude-vault/calmjellyfish-youtube.env)
 channels.update replaces the whole brandingSettings part, so the current one is read first and only these fields change."""
 import json, os, sys, urllib.request, urllib.parse
-DESC = """A small piece of the deep sea, alive in real time. Made to ease stress and anxiety.
-
-Glowing jellyfish drifting through deep blue water, with soft ambient music. A one minute Short every few hours, and longer videos to relax, study or fall asleep to.
-
-The live aquarium, where you can touch the jellyfish, is free at https://calmjellyfish.com
-
-Made by Tal Oz."""
+DESC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yt_seo.json')))['channel_description']   # one source of wording
 KEYWORDS = ['jellyfish', 'jellyfish aquarium', 'relaxing video', 'calm', 'aquarium', 'ambient music', 'sleep', 'study', 'meditation',
             'mindfulness', 'stress relief', 'screensaver']
 def tok():
