@@ -1,0 +1,52 @@
+name: Long video to YouTube
+# The Mac records the aquarium in real time (long_make.sh) and puts the parts on a release; this joins them, upscales to 1440p
+# and uploads to YouTube with the approved SEO wording (yt_seo.json). GitHub cannot draw the aquarium itself (no graphics card).
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'Release tag with the recorded parts', required: true }
+      seconds: { description: 'Length in seconds', default: '3600' }
+      hours: { description: 'Length for the title', default: '1 Hour' }
+      length: { description: 'Length for the description', default: 'one hour' }
+      privacy: { description: 'public, unlisted or private', default: 'public' }
+permissions: { contents: write }
+concurrency: { group: long, cancel-in-progress: false }
+jobs:
+  long:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Download the parts
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          mkdir parts && gh release download "${{ inputs.tag }}" -D parts -p 'part-*'
+          ls -la parts; for f in parts/part-*; do echo "file '$PWD/$f'" >> list.txt; done
+      - name: Join, fade, upscale to 1440p
+        run: |
+          S=${{ inputs.seconds }}
+          ffmpeg -loglevel error -stats -y -f concat -safe 0 -i list.txt -t $S \
+            -vf "fps=30,scale=2560:1440:flags=lanczos,fade=t=in:st=0:d=3,fade=t=out:st=$((S-6)):d=6,format=yuv420p" \
+            -af "afade=t=in:st=0:d=3,afade=t=out:st=$((S-6)):d=6,loudnorm=I=-18:TP=-1.5" \
+            -c:v libx264 -profile:v high -preset faster -crf 18 -g 60 -c:a aac -b:a 192k -ar 48000 -movflags +faststart long.mp4
+          ffmpeg -loglevel error -y -ss 600 -i long.mp4 -frames:v 1 -vf scale=1280:720 -q:v 2 thumb.jpg
+          ls -la long.mp4 thumb.jpg
+      - name: Upload to YouTube
+        run: python3 youtube_long.py
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO: long.mp4
+          THUMB: thumb.jpg
+          HOURS: ${{ inputs.hours }}
+          LENGTH: ${{ inputs.length }}
+          PRIVACY: ${{ inputs.privacy }}
+          TAG: ${{ inputs.tag }}
+      - name: Save the log
+        run: |
+          git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
+          git add yt_long.json; git diff --cached --quiet || { git commit -m "long video $(date -u +%F)"; git pull --rebase -q; git push; }
+      - uses: actions/upload-artifact@v4
+        with: { name: thumbnail, path: thumb.jpg }
