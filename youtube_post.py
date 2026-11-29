@@ -34,7 +34,7 @@ tok = form('https://oauth2.googleapis.com/token', {'client_id': os.environ['YT_C
            'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'})['access_token']
 A = {'Authorization': 'Bearer ' + tok}
 
-video = urllib.request.urlopen(f'https://github.com/{REPO}/releases/download/reels/{FILE}', timeout=300).read()
+video = open(os.environ['LOCAL'], 'rb').read() if os.environ.get('LOCAL') else urllib.request.urlopen(f'https://github.com/{REPO}/releases/download/reels/{FILE}', timeout=300).read()
 meta = {'snippet': {'title': title, 'description': desc, 'tags': ['jellyfish', 'relaxing', 'calm', 'aquarium', 'meditation', 'sleep', 'shorts'],
                     'categoryId': '15', 'defaultLanguage': 'en'},
         'status': {'privacyStatus': os.environ.get('PRIVACY', 'public'), 'selfDeclaredMadeForKids': False, 'embeddable': True}}
