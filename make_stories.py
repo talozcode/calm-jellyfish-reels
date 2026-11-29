@@ -1,0 +1,42 @@
+"""Make Instagram stories and put them on the GitHub release (Tal 29/11/2026: "stories every 4 hours").
+First the 8 wallpapers (cropped to 1080x1920, so Tal can save them as a "Wallpapers" highlight), then 15 s clips cut from
+the 1 minute reel masters (seconds 30 to 45, not the stretch the reel opens with), no text.
+Files go to ~/Projects/jellyfish-aquarium/media/2026-11-29-stories/ (kept), stories.json lists the order.
+usage (Mac): python3 make_stories.py        then story.py posts the next one (GitHub, every 4 hours)
+Needs ffmpeg and the talozcode token (GITHUB_PAT_TALOZCODE)."""
+import json, os, subprocess, sys
+here = os.path.dirname(os.path.abspath(__file__)); sys.argv = sys.argv[:1]
+MEDIA = os.path.expanduser('~/Projects/jellyfish-aquarium/media')
+OUT = os.path.join(MEDIA, '2026-11-29-stories'); os.makedirs(OUT, exist_ok=True)
+src = open(os.path.join(here, 'release.py')).read().split("queue, posted =")[0]; exec(src)   # api(), release(), REPO, TOKEN
+
+items = []
+for i in range(1, 9):   # wallpapers: scale to 1080 wide, keep the middle 1920 rows
+    f = f'story-{i:03d}.jpg'; out = os.path.join(OUT, f)
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(MEDIA, '2026-11-28-wallpapers', f'calm-jellyfish-wallpaper-0{i}-v2.jpg'),
+                        '-vf', 'scale=1080:-2,crop=1080:1920', '-q:v', '2', out], check=True)
+    items.append({'file': f, 'kind': 'image', 'from': f'wallpaper 0{i}'})
+for k, n in enumerate(range(31, 81), 9):   # clips from the 1 minute masters
+    master = os.path.join(MEDIA, '2026-11-28-reels-60s', f'reel-{n:03d}.mp4')
+    if not os.path.exists(master): continue
+    f = f'story-{k:03d}.mp4'; out = os.path.join(OUT, f)
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '30', '-t', '15', '-i', master,
+            '-af', 'afade=t=in:st=0:d=0.6,afade=t=out:st=13.5:d=1.5', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20',
+            '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+    items.append({'file': f, 'kind': 'video', 'from': f'reel-{n:03d} at 30 to 45 s'})
+
+old = {s['file'] for s in json.load(open(os.path.join(here, 'stories.json')))} if os.path.exists(os.path.join(here, 'stories.json')) else set()
+json.dump(items, open(os.path.join(here, 'stories.json'), 'w'), indent=1)
+done = {s['file'] for s in json.load(open(os.path.join(here, 'storied.json')))} if os.path.exists(os.path.join(here, 'storied.json')) else set()
+r = release(); have = {a['name'] for a in r['assets']}
+for s in items:
+    if s['file'] in have or s['file'] in done: continue
+    ctype = 'image/jpeg' if s['kind'] == 'image' else 'video/mp4'
+    api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={s['file']}", open(os.path.join(OUT, s['file']), 'rb').read(), ctype)
+    print('uploaded', s['file'], s['from'], flush=True)
+with open(os.path.join(OUT, 'INDEX.md'), 'w') as fh:
+    fh.write('# Instagram stories (Tal 29/11/2026: "stories every 4 hours")\nMade by ~/Projects/calm-jellyfish-reels/make_stories.py. '
+             'Posted in this order by story.py; the copy on the GitHub release is removed once posted, these stay.\n\n')
+    for s in items: fh.write(f"- {s['file']}: {s['from']}\n")

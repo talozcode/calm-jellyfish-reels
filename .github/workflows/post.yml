@@ -1,8 +1,7 @@
 name: Post a reel
 on:
-  schedule:   # 2 a day (Tal 28/11/2026). GitHub only: the Mac job is unloaded; never run both.
-    - cron: '30 11 * * *'   # 11:30 UTC: Asia and India evening, Europe early afternoon
-    - cron: '30 17 * * *'   # 17:30 UTC: Europe evening, US East lunchtime
+  schedule:   # every 2 hours (Tal 29/11/2026: "videos every 2 hours"). GitHub only: the Mac job is unloaded; never run both.
+    - cron: '12 1-23/2 * * *'   # :12 past every odd UTC hour = every even hour in Bangkok (12:12, 14:12 ...)
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Upload but do not publish', type: boolean, default: false }
@@ -19,7 +18,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          MIN_GAP_HOURS: '5'   # skips a slot that lands within 5 h of another post (e.g. an extra run from the Mac)
+          MIN_GAP_HOURS: '1'   # GitHub sometimes starts a run late; skip only if the last post was under 1 h ago
       - name: Save the log
         if: ${{ !inputs.dry_run }}
         run: |
@@ -34,4 +33,4 @@ jobs:
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
         run: |
           left=$(cat .left 2>/dev/null || echo 99)
-          if [ "$left" = "7" ]; then gh issue create --title "Reel bank: 7 left" --body "About a week of reels left. Render the next batch."; fi
+          if [ "$left" = "24" ]; then gh issue create --title "Reel bank: 24 left" --body "About 2 days of reels left at 12 a day. Render the next batch."; fi

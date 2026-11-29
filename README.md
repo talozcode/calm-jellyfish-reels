@@ -23,3 +23,10 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
 - Extra runs from the Mac: `nohup caffeinate -is bash run_mac.sh 5 180 &` (5 posts, 3 h apart).
 - New batch: `LEN=60 BANK=2026-11-28-reels-60s python3 reels/make_bank.py FIRST LAST` in the jellyfish project, add to queue.json, `python3 release.py upload`.
 - The old private repo talozcode/calm-jellyfish-reels-old keeps the first history (has personal commit emails; keep private).
+
+## 29/11/2026: reels every 2 hours, stories every 4 hours (Tal)
+- post.yml runs at :12 past every odd UTC hour (every even hour in Bangkok), MIN_GAP_HOURS 1. An issue opens at 24 reels left.
+- stories.yml runs story.py at :42 past 01, 05, 09, 13, 17, 21 UTC. Order in stories.json, log in storied.json.
+  make_stories.py (Mac) makes them into ~/Projects/jellyfish-aquarium/media/2026-11-29-stories/ and uploads to the release:
+  the 8 wallpapers first (for a "Wallpapers" highlight, which Tal adds on his phone), then 15 s clips from the 1 minute masters.
+- Hashtags: mindfulness tags in the rotation (Instagram allows 5 per post).

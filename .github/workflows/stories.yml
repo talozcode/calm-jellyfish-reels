@@ -1,0 +1,27 @@
+name: Post a story
+on:
+  schedule:   # every 4 hours (Tal 29/11/2026: "stories every 4 hours"), half an hour away from the reel slots
+    - cron: '42 1-23/4 * * *'   # 08:42, 12:42, 16:42, 20:42, 00:42, 04:42 Bangkok
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'Create but do not publish', type: boolean, default: false }
+permissions: { contents: write }
+concurrency: { group: story, cancel-in-progress: false }
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 story.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+      - name: Save the log
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
+          git add storied.json 2>/dev/null; git diff --cached --quiet || { git commit -m "story $(date -u +%F)"; git pull --rebase -q; git push; }
