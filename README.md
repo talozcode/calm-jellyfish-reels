@@ -30,3 +30,10 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
   make_stories.py (Mac) makes them into ~/Projects/jellyfish-aquarium/media/2026-11-29-stories/ and uploads to the release:
   the 8 wallpapers first (for a "Wallpapers" highlight, which Tal adds on his phone), then 15 s clips from the 1 minute masters.
 - Hashtags: mindfulness tags in the rotation (Instagram allows 5 per post).
+
+## 29/11/2026: YouTube @calm_jellyfish (Shorts)
+- youtube_post.py uploads the reel Instagram just posted, as a Short, at 11, 17 and 23 UTC (inside post.yml, before the clean-up).
+  Title = the reel's Instagram first line + #shorts; description: subscribe line, site link, 4 tags + #shorts. Log: yt_posted.json.
+- Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (from ~/.config/claude-vault/calmjellyfish-youtube.env, made by youtube_auth.py).
+- Privacy: repo variable YT_PRIVACY (unset = unlisted, until Tal approves the wording; then set it to public).
+- First test 29/11: reel-043 unlisted, https://youtube.com/shorts/IBlpnLKyK_M (not forced private by Google).

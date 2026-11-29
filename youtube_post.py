@@ -1,0 +1,56 @@
+"""Post a reel to YouTube @calm_jellyfish as a Short (Tal 29/11/2026: "same concept as instagram", Shorts about 3 a day).
+Runs inside the Instagram post workflow, right after a reel is posted there and before it is removed from the release:
+the same file (opening line and follow line already burned in) goes to YouTube at the hours in YT_HOURS (UTC).
+Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (repo secrets). FILE=reel-xxx.mp4 posts that file (any hour).
+PRIVACY=public|unlisted|private (default public). YT_HOURS=11,17,23. Log: yt_posted.json (committed by the workflow).
+Wording: the title is the reel's Instagram first line (approved by Tal); the description swaps the Instagram-only phrases."""
+import json, os, sys, time, urllib.request, urllib.parse, urllib.error
+here = os.path.dirname(os.path.abspath(__file__))
+load = lambda f, d: json.load(open(os.path.join(here, f))) if os.path.exists(os.path.join(here, f)) else d
+REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')
+posted, ytlog, caps = load('posted.json', []), load('yt_posted.json', []), load('captions.json', {})
+
+FILE = os.environ.get('FILE')
+if not FILE:
+    if os.path.exists(os.path.join(here, '.skipped')): print('Instagram skipped this slot; nothing for YouTube.'); sys.exit(0)
+    hours = {int(h) for h in os.environ.get('YT_HOURS', '11,17,23').split(',') if h.strip()}
+    if time.gmtime().tm_hour not in hours: print(f'Not a YouTube hour ({time.gmtime().tm_hour} UTC not in {sorted(hours)}).'); sys.exit(0)
+    if not posted: sys.exit(0)
+    FILE = posted[-1]['file']
+if FILE in {y['file'] for y in ytlog}: print(FILE, 'is already on YouTube.'); sys.exit(0)
+
+# title and description from the Instagram caption (posted) or, for a file not yet on Instagram, from its first line rule
+ig = next((p for p in reversed(posted) if p['file'] == FILE), None)
+if ig: first, tags = ig['caption'].split('\n')[0], [w[1:] for w in ig['caption'].split() if w.startswith('#')]
+else:
+    first, tags = caps['first_lines']['tank'][len(ytlog) % len(caps['first_lines']['tank'])], caps['hashtag_sets'][len(ytlog) % len(caps['hashtag_sets'])]
+title = (first.rstrip('.') + ' #shorts')[:100]
+desc = (f"{first}\n\nSubscribe to @calm_jellyfish for a calm minute, every day.\n\n"
+        f"The full live aquarium is free at https://calmjellyfish.com\n\n" + ' '.join('#' + t for t in tags[:4] + ['shorts']))
+
+def form(url, data):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode(data).encode()), timeout=60))
+tok = form('https://oauth2.googleapis.com/token', {'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
+           'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'})['access_token']
+A = {'Authorization': 'Bearer ' + tok}
+
+video = urllib.request.urlopen(f'https://github.com/{REPO}/releases/download/reels/{FILE}', timeout=300).read()
+meta = {'snippet': {'title': title, 'description': desc, 'tags': ['jellyfish', 'relaxing', 'calm', 'aquarium', 'meditation', 'sleep', 'shorts'],
+                    'categoryId': '15', 'defaultLanguage': 'en'},
+        'status': {'privacyStatus': os.environ.get('PRIVACY', 'public'), 'selfDeclaredMadeForKids': False, 'embeddable': True}}
+try:
+    r = urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+        data=json.dumps(meta).encode(), headers={**A, 'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Length': str(len(video)), 'X-Upload-Content-Type': 'video/mp4'}), timeout=60)
+    session = r.headers['Location']
+    v = json.load(urllib.request.urlopen(urllib.request.Request(session, data=video, method='PUT', headers={'Content-Type': 'video/mp4'}), timeout=900))
+except urllib.error.HTTPError as e: raise SystemExit(f'YouTube upload failed: {e.code} {e.read().decode()[:600]}')
+vid = v['id']
+# what YouTube actually did with it (a new app's uploads can be held as private until Google reviews the app)
+time.sleep(5)
+st = json.load(urllib.request.urlopen(urllib.request.Request(f'https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}', headers=A), timeout=60))
+privacy = st['items'][0]['status']['privacyStatus'] if st.get('items') else '?'
+ytlog.append({'file': FILE, 'id': vid, 'url': f'https://youtube.com/shorts/{vid}', 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()),
+              'title': title, 'privacy_asked': meta['status']['privacyStatus'], 'privacy_now': privacy})
+json.dump(ytlog, open(os.path.join(here, 'yt_posted.json'), 'w'), indent=1)
+print('YouTube', ytlog[-1]['url'], 'privacy asked', meta['status']['privacyStatus'], 'now', privacy, '|', title)
