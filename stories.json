@@ -5,41 +5,6 @@
   "from": "wallpaper 01"
  },
  {
-  "file": "story-002.jpg",
-  "kind": "image",
-  "from": "wallpaper 02"
- },
- {
-  "file": "story-003.jpg",
-  "kind": "image",
-  "from": "wallpaper 03"
- },
- {
-  "file": "story-004.jpg",
-  "kind": "image",
-  "from": "wallpaper 04"
- },
- {
-  "file": "story-005.jpg",
-  "kind": "image",
-  "from": "wallpaper 05"
- },
- {
-  "file": "story-006.jpg",
-  "kind": "image",
-  "from": "wallpaper 06"
- },
- {
-  "file": "story-007.jpg",
-  "kind": "image",
-  "from": "wallpaper 07"
- },
- {
-  "file": "story-008.jpg",
-  "kind": "image",
-  "from": "wallpaper 08"
- },
- {
   "file": "story-009.mp4",
   "kind": "video",
   "from": "reel-031 at 30 to 45 s"
