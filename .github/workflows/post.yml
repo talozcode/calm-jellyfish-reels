@@ -18,7 +18,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          MIN_GAP_HOURS: '1'   # GitHub sometimes starts a run late; skip only if the last post was under 1 h ago
+          MIN_GAP_HOURS: '1.5'   # the Mac starts this every 2 h on time; a late GitHub backup run within 1.5 h of a post skips
       - name: Save the log
         if: ${{ !inputs.dry_run }}
         run: |

@@ -11,6 +11,11 @@ items, done = load('stories.json'), load('storied.json')
 todo = [s for s in items if s['file'] not in {d['file'] for d in done}]
 if not todo: print('No stories left: run make_stories.py on the Mac.'); sys.exit(0)
 s = todo[0]
+gap = float(os.environ.get('MIN_GAP_HOURS', '3'))   # a late GitHub backup run must not post right after the Mac-started one
+if done:
+    import calendar
+    if time.time() - calendar.timegm(time.strptime(done[-1]['at'], '%Y-%m-%d %H:%M UTC')) < gap * 3600 and not DRY:
+        print(f'last story under {gap} h ago: skipped'); sys.exit(0)
 
 def call(method, url, params):
     data = urllib.parse.urlencode(params).encode()
