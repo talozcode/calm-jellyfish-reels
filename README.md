@@ -37,3 +37,7 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
 - Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (from ~/.config/claude-vault/calmjellyfish-youtube.env, made by youtube_auth.py).
 - Privacy: public (Tal approved the wording 29/11/2026); repo variable YT_PRIVACY overrides. Each Short is upscaled to 1440x2560 before upload (YouTube then streams 1440p at ~4.7 Mbps instead of 1080p at ~1.5).
 - First test 29/11: reel-043 unlisted, https://youtube.com/shorts/IBlpnLKyK_M (not forced private by Google).
+- SEO (Tal "SEO ok" 29/11): wording in yt_seo.json (rotating keyword-first titles, description, tags, 8 languages, playlists).
+  youtube_seo.py applies it to the channel and to every video already up; youtube_post.py uses it for new Shorts and adds each
+  to its playlist (yt_playlists.json). Channel banner/description: youtube_channel.py [banner.jpg].
+- Long videos: Tal asked whether they can be made on GitHub instead of the Mac; tools/render_test.mjs + render-test.yml measure it.
