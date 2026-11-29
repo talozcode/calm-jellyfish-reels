@@ -30,7 +30,7 @@ jobs:
             -vf "fps=30,scale=2560:1440:flags=lanczos,fade=t=in:st=0:d=3,fade=t=out:st=$((S-6)):d=6,format=yuv420p" \
             -af "afade=t=in:st=0:d=3,afade=t=out:st=$((S-6)):d=6,loudnorm=I=-18:TP=-1.5" \
             -c:v libx264 -profile:v high -preset faster -crf 18 -g 60 -c:a aac -b:a 192k -ar 48000 -movflags +faststart long.mp4
-          ffmpeg -loglevel error -y -ss 600 -i long.mp4 -frames:v 1 -vf scale=1280:720 -q:v 2 thumb.jpg
+          ffmpeg -loglevel error -y -ss $((S/6)) -i long.mp4 -frames:v 1 -vf scale=1280:720 -q:v 2 thumb.jpg
           ls -la long.mp4 thumb.jpg
       - name: Upload to YouTube
         run: python3 youtube_long.py
