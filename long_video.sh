@@ -19,7 +19,7 @@ API=https://api.github.com/repos/talozcode/calm-jellyfish-reels
 RID=$(curl -s -X POST -H "Authorization: Bearer $GHTOK" $API/releases -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\",\"body\":\"Long video parts (recorded on the Mac)\",\"prerelease\":true}" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
 for f in "$DIR"/part-*.webm; do
   for try in 1 2 3; do
-    code=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Authorization: Bearer $GHTOK" -H "Content-Type: video/webm" --data-binary @"$f" \
+    code=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Authorization: Bearer $GHTOK" -H "Content-Type: video/webm" -T "$f" \
       "https://uploads.github.com/repos/talozcode/calm-jellyfish-reels/releases/$RID/assets?name=$(basename $f)")
     echo "upload $(basename $f) $code"; [ "$code" = 201 ] && break; sleep 30
   done
