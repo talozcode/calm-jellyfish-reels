@@ -34,7 +34,7 @@ q = next((x for x in todo[:15] if on_release(x['file'])), todo[0]); n = len(post
 if q is not todo[0]: print('not uploaded yet, skipped for now:', ', '.join(x['file'] for x in todo[:todo.index(q)]))
 
 # caption: searchable first line (rotates within the reel's kind), the site line, up to 5 hashtags (rotating sets)
-lines = caps['first_lines'][q['kind']]
+lines = caps['first_lines'].get(q['kind']) or caps['first_lines']['tank']   # couple reels have kind 'couple'; their line is set below (fix 30/11)
 first = lines[(n // 2) % len(lines)] if q['kind'] == 'closeup' else lines[n % len(lines)]
 tags = caps['hashtag_sets'][n % len(caps['hashtag_sets'])]
 couple_order = [x['file'] for x in queue if x['file'].startswith('couple-')]   # couple reels (Tal 29/11/2026): the line is the first line
