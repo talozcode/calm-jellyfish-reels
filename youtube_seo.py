@@ -36,6 +36,7 @@ import calendar, time
 def latest_long():
     best = None
     for e in load('yt_long.json', []):
+        if e.get('withdrawn'): continue   # 30/11: private again
         pa = e.get('publish_at') or e.get('at', '').replace(' UTC', ':00Z').replace(' ', 'T')
         try: t = calendar.timegm(time.strptime(pa[:19], '%Y-%m-%dT%H:%M:%S'))
         except Exception: continue

@@ -17,13 +17,17 @@ ffmpeg -loglevel error -y -i "$DIR/recording.webm" -c copy -f segment -segment_t
 GHTOK=$(git -C "$HERE" remote get-url origin | sed -E 's#https://([^@]*)@.*#\1#; s#^[^:]*:##')
 API=https://api.github.com/repos/talozcode/calm-jellyfish-reels
 RID=$(curl -s -X POST -H "Authorization: Bearer $GHTOK" $API/releases -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\",\"body\":\"Long video parts (recorded on the Mac)\",\"prerelease\":true}" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
+UPLOADS=""
 for f in "$DIR"/part-*.webm; do
   for try in 1 2 3; do
     code=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Authorization: Bearer $GHTOK" -H "Content-Type: video/webm" -T "$f" \
       "https://uploads.github.com/repos/talozcode/calm-jellyfish-reels/releases/$RID/assets?name=$(basename $f)")
-    echo "upload $(basename $f) $code"; [ "$code" = 201 ] && break; sleep 30
+    echo "upload $(basename $f) $code"; [ "$code" = 201 ] && { UPLOADS="$UPLOADS
+$(basename $f) 201"; break; }; sleep 30
   done
 done
+# Tal 30/11/2026: delete the full-length duplicate once every part is on the release (the parts are the master)
+[ "$(grep -c ' 201$' <<< "$UPLOADS")" = "$(ls "$DIR"/part-*.webm | wc -l | tr -d ' ')" ] && rm -f "$DIR/recording.webm" && echo "duplicate recording.webm removed"
 curl -s -o /dev/null -w "dispatch %{http_code}\n" -X POST -H "Authorization: Bearer $GHTOK" $API/actions/workflows/long.yml/dispatches \
   -d "{\"ref\":\"main\",\"inputs\":{\"tag\":\"$TAG\",\"seconds\":\"$SECS\",\"hours\":\"$HOURS\",\"length\":\"$LENGTH\",\"privacy\":\"$PRIVACY\",\"publish_at\":\"$PUBLISH_AT\",\"variant\":\"$VARIANT\"}}"
 echo "$(date) done: $TAG"
