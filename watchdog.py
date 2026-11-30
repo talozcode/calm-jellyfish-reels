@@ -45,6 +45,7 @@ if os.environ.get('YT_REFRESH_TOKEN'):
             'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).encode()))['access_token']
     except Exception as e: problems.append(f'YouTube sign-in failed ({e}); uploads will fail too.')
 for e in load('yt_long.json'):
+    if e.get('withdrawn'): continue
     due = dt.datetime.fromisoformat(e['publish_at'].replace('Z', '+00:00')) if e.get('publish_at') else at(e['at'])
     if now < due + dt.timedelta(hours=1): continue
     if yt:
@@ -56,7 +57,7 @@ for e in load('yt_long.json'):
         problems.append(f"Long video {e['url']} has no question comment yet.")
 
 # the Mac records long videos: there should be one public or scheduled within 3.5 days either side of now
-times = [dt.datetime.fromisoformat(e['publish_at'].replace('Z', '+00:00')) if e.get('publish_at') else at(e['at']) for e in load('yt_long.json')]
+times = [dt.datetime.fromisoformat(e['publish_at'].replace('Z', '+00:00')) if e.get('publish_at') else at(e['at']) for e in load('yt_long.json') if not e.get('withdrawn')]
 if not any(abs((t - now).total_seconds()) < 3.5 * 86400 for t in times):
     problems.append('No long video published or scheduled within 3.5 days: the Mac recording (Mon/Wed/Fri 01:30 Bangkok, plugged in) may not have run.')
 

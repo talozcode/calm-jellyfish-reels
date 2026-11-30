@@ -12,5 +12,5 @@ SETUPS=('{"light":100,"size":100,"speed":100,"count":10,"quality":"auto","tint":
         '{"light":110,"size":80,"speed":100,"count":14,"quality":"auto","tint":"amber"}' '{"light":120,"size":145,"speed":70,"count":3,"quality":"auto","tint":"cycle"}')
 export SETUP=${SETUPS[$((N % 4))]} VARIANT=$((N % 4)) PUBLISH_AT=$(date -u -v+1d +%Y-%m-%dT14:00:00Z)
 # skip if another long video already goes public within 30 h of this one (keeps it at about 3 a week)
-python3 -c "import json,sys,datetime as d;t=d.datetime.fromisoformat('$PUBLISH_AT'.replace('Z','+00:00'));sys.exit(any(e.get('publish_at') and abs((d.datetime.fromisoformat(e['publish_at'].replace('Z','+00:00'))-t).total_seconds())<30*3600 for e in json.load(open('yt_long.json'))))" || { echo "$(date) another video publishes near $PUBLISH_AT: skipped"; exit 0; }
+python3 -c "import json,sys,datetime as d;t=d.datetime.fromisoformat('$PUBLISH_AT'.replace('Z','+00:00'));sys.exit(any(e.get('publish_at') and abs((d.datetime.fromisoformat(e['publish_at'].replace('Z','+00:00'))-t).total_seconds())<30*3600 for e in json.load(open('yt_long.json')) if not e.get('withdrawn')))" || { echo "$(date) another video publishes near $PUBLISH_AT: skipped"; exit 0; }
 exec bash ./long_video.sh

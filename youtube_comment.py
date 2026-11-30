@@ -7,7 +7,7 @@ QUESTIONS = ['Which jellyfish is your favourite? 🪼',
              'What are you using this for today: sleep, study or a calm moment? 🪼',
              'Where in the world are you watching from? 🌊']
 p = os.path.join(here, 'yt_long.json'); log = json.load(open(p))
-todo = [e for e in log if not e.get('comment')]
+todo = [e for e in log if not e.get('comment') and not e.get('withdrawn')]
 if not todo: raise SystemExit('no long video waiting for a comment')
 t = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', urllib.parse.urlencode({
     'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
