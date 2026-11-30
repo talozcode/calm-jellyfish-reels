@@ -4,6 +4,7 @@ export PATH="/opt/homebrew/bin:$PATH"
 # Each night gets the next setup and title in turn, and publishes the same day at 14:00 UTC (21:00 Bangkok, morning in the Americas,
 # afternoon in Europe). Skips the night if the Mac is on battery (an hour of recording would drain it).
 cd "$(dirname "$0")"
+ls ~/Library/LaunchAgents/com.calmjellyfish.replace-*.plist ~/Library/LaunchAgents/com.calmjellyfish.changing-lights.plist >/dev/null 2>&1 && { echo "$(date) a one-off recording is still scheduled: skipped"; exit 0; }
 pmset -g batt | grep -q "AC Power" || { echo "$(date) on battery: skipped"; exit 0; }
 git pull -q --rebase 2>/dev/null
 N=$(python3 -c "import json;print(len(json.load(open('yt_long.json'))))" 2>/dev/null || echo 0)

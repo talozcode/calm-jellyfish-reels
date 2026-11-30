@@ -19,19 +19,21 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+      - name: Room on the disk (4K files are large)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Download the parts
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
         run: |
           mkdir parts && gh release download "${{ inputs.tag }}" -D parts -p 'part-*'
           ls -la parts; for f in parts/part-*; do echo "file '$PWD/$f'" >> list.txt; done
-      - name: Join, fade, upscale to 1440p
+      - name: Join, fade, upscale to 4K with a light grain (30/11: 4K uploads get YouTube's best bitrate; grain stops banding in the dark water)
         run: |
           S=${{ inputs.seconds }}
           ffmpeg -loglevel error -stats -y -f concat -safe 0 -i list.txt -t $S \
-            -vf "fps=60,scale=2560:1440:flags=lanczos,fade=t=in:st=0:d=3,fade=t=out:st=$((S-6)):d=6,format=yuv420p" \
+            -vf "fps=60,scale=3840:2160:flags=lanczos,noise=alls=3:allf=t,fade=t=in:st=0:d=3,fade=t=out:st=$((S-6)):d=6,format=yuv420p" \
             -af "afade=t=in:st=0:d=3,afade=t=out:st=$((S-6)):d=6,loudnorm=I=-18:TP=-1.5" \
-            -c:v libx264 -profile:v high -preset faster -crf 18 -g 120 -c:a aac -b:a 192k -ar 48000 -movflags +faststart long.mp4
+            -c:v libx264 -profile:v high -preset veryfast -crf 18 -g 120 -c:a aac -b:a 192k -ar 48000 -movflags +faststart long.mp4
           ffmpeg -loglevel error -y -ss $((S/6)) -i long.mp4 -frames:v 1 -vf scale=1280:720 -q:v 2 thumb.jpg
           ls -la long.mp4 thumb.jpg
       - name: Upload to YouTube
