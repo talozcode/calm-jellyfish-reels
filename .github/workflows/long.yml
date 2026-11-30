@@ -51,6 +51,12 @@ jobs:
       - name: Save the log
         run: |
           git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
-          git add yt_long.json; git diff --cached --quiet || { git commit -m "long video $(date -u +%F)"; git pull --rebase -q; git push; }
+          cp yt_long.json /tmp/mine.json
+          for i in 1 2 3 4 5; do   # 29/11 a plain pull --rebase lost video 2's entry: merge by id on top of the newest log instead
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -c "import json;a=json.load(open('yt_long.json'));ids={e['id'] for e in a};a+=[e for e in json.load(open('/tmp/mine.json')) if e['id'] not in ids];json.dump(a,open('yt_long.json','w'),indent=1,ensure_ascii=False)"
+            git add yt_long.json; git diff --cached --quiet && break
+            git commit -qm "long video $(date -u +%F)" && git push -q && break; sleep 5
+          done
       - uses: actions/upload-artifact@v4
         with: { name: thumbnail, path: thumb.jpg }
