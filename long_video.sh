@@ -14,8 +14,9 @@ PW=~/.npm/_npx/705bc6b22212b352/node_modules/playwright-core
 echo "$(date) recording $SECS s, setup $SETUP, variant $VARIANT, publish ${PUBLISH_AT:-now} -> $DIR"
 # 30/11/2026 (Tal: "the youtube video is quite low quality"): frame by frame at 2560x1440, 60 fps, hardware H.264 (record_fixed.mjs);
 # the music is recorded in real time from the same page; joined here with frame n at n/60 s, then split under GitHub's 2 GB.
-OUT_V="$DIR/video.webm" OUT_A="$DIR/audio.webm" SECONDS=$((SECS + 10)) W=2560 H=1440 VBR=13000000 FRAME_MS=30 SETUP="$SETUP" caffeinate -is node "$AQ/reels/record_fixed.mjs" "$PW"
-ffmpeg -loglevel error -y -i "$DIR/video.webm" -i "$DIR/audio.webm" -map 0:v -map 1:a -c copy -bsf:v "setts=ts=N*1000/60:dts=N*1000/60" "$DIR/recording.mkv" && rm -f "$DIR/video.webm" "$DIR/audio.webm"
+# WebCodecs: the aquarium waits while the encoder is busy, so no frame is ever dropped (30/11: the MediaRecorder test dropped 4% = jumps)
+OUT_V="$DIR/video.h264" OUT_A="$DIR/audio.webm" SECONDS=$((SECS + 10)) W=2560 H=1440 VBR=24000000 SETUP="$SETUP" caffeinate -is node "$AQ/reels/record_fixed.mjs" "$PW"
+ffmpeg -loglevel error -y -fflags +genpts -f h264 -framerate 60 -i "$DIR/video.h264" -i "$DIR/audio.webm" -map 0:v -map 1:a -c copy -bsf:v "setts=ts=N/(60*TB)" "$DIR/recording.mkv" && rm -f "$DIR/video.h264" "$DIR/audio.webm"
 ffmpeg -loglevel error -y -i "$DIR/recording.mkv" -c copy -f segment -segment_time 420 -reset_timestamps 1 "$DIR/part-%02d.mkv"
 GHTOK=$(git -C "$HERE" remote get-url origin | sed -E 's#https://([^@]*)@.*#\1#; s#^[^:]*:##')
 API=https://api.github.com/repos/talozcode/calm-jellyfish-reels
