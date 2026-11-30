@@ -13,7 +13,7 @@ TAG=long-$(date +%Y%m%d-%H%M); DIR=$AQ/media/long-videos/$TAG; mkdir -p "$DIR"
 PW=~/.npm/_npx/705bc6b22212b352/node_modules/playwright-core
 echo "$(date) recording $SECS s, setup $SETUP, variant $VARIANT, publish ${PUBLISH_AT:-now} -> $DIR"
 OUT="$DIR/recording.webm" SECONDS=$((SECS + 15)) SETUP="$SETUP" caffeinate -is node "$AQ/reels/record_long.mjs" "$PW"
-ffmpeg -loglevel error -y -i "$DIR/recording.webm" -c copy -f segment -segment_time 1500 -reset_timestamps 1 "$DIR/part-%02d.webm"
+ffmpeg -loglevel error -y -i "$DIR/recording.webm" -c copy -f segment -segment_time 900 -reset_timestamps 1 "$DIR/part-%02d.webm"
 GHTOK=$(git -C "$HERE" remote get-url origin | sed -E 's#https://([^@]*)@.*#\1#; s#^[^:]*:##')
 API=https://api.github.com/repos/talozcode/calm-jellyfish-reels
 RID=$(curl -s -X POST -H "Authorization: Bearer $GHTOK" $API/releases -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\",\"body\":\"Long video parts (recorded on the Mac)\",\"prerelease\":true}" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
