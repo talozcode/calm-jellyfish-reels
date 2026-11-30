@@ -9,7 +9,7 @@ git pull -q --rebase 2>/dev/null
 N=$(python3 -c "import json;print(len(json.load(open('yt_long.json'))))" 2>/dev/null || echo 0)
 # 30/11 (Tal: "new video should be with mixed lights"): each setup has its own light colour (v42's Light colour setting)
 SETUPS=('{"light":100,"size":100,"speed":100,"count":10,"quality":"auto","tint":"natural"}' '{"light":90,"size":125,"speed":80,"count":6,"quality":"auto","tint":"blue"}'
-        '{"light":110,"size":80,"speed":100,"count":14,"quality":"auto","tint":"violet"}' '{"light":120,"size":145,"speed":70,"count":3,"quality":"auto","tint":"cycle"}')
+        '{"light":110,"size":80,"speed":100,"count":14,"quality":"auto","tint":"amber"}' '{"light":120,"size":145,"speed":70,"count":3,"quality":"auto","tint":"cycle"}')
 export SETUP=${SETUPS[$((N % 4))]} VARIANT=$((N % 4)) PUBLISH_AT=$(date -u -v+1d +%Y-%m-%dT14:00:00Z)
 # skip if another long video already goes public within 30 h of this one (keeps it at about 3 a week)
 python3 -c "import json,sys,datetime as d;t=d.datetime.fromisoformat('$PUBLISH_AT'.replace('Z','+00:00'));sys.exit(any(e.get('publish_at') and abs((d.datetime.fromisoformat(e['publish_at'].replace('Z','+00:00'))-t).total_seconds())<30*3600 for e in json.load(open('yt_long.json'))))" || { echo "$(date) another video publishes near $PUBLISH_AT: skipped"; exit 0; }
