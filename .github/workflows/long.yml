@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir parts && gh release download "${{ inputs.tag }}" -D parts -p 'part-*'
           ls -la parts; for f in parts/part-*; do echo "file '$PWD/$f'" >> list.txt; done
-      - name: Join, fade, upscale to 4K with a light grain (30/11: 4K uploads get YouTube's best bitrate; grain stops banding in the dark water)
+      - name: Join, fade, upscale to 4K with a light grain   # 30/11 4K uploads get YouTube's best bitrate; grain stops banding
         run: |
           S=${{ inputs.seconds }}
           ffmpeg -loglevel error -stats -y -f concat -safe 0 -i list.txt -t $S \
