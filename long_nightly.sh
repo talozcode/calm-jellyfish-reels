@@ -8,6 +8,7 @@ cd "$(dirname "$0")"
 ls ~/Library/LaunchAgents/com.calmjellyfish.replace-*.plist ~/Library/LaunchAgents/com.calmjellyfish.changing-lights.plist >/dev/null 2>&1 && { echo "$(date) a one-off recording is still scheduled: skipped"; exit 0; }
 pmset -g batt | grep -q "AC Power" || { echo "$(date) on battery: skipped"; exit 0; }
 git pull -q --rebase 2>/dev/null
+python3 prune_long_masters.py   # Tal 01/12: delete Mac copies of videos already on YouTube
 N=$(python3 -c "import json;print(len(json.load(open('yt_long.json'))))" 2>/dev/null || echo 0)
 # 30/11 (Tal: "new video should be with mixed lights"): each setup has its own light colour (v42's Light colour setting)
 SETUPS=('{"light":100,"size":100,"speed":100,"count":10,"quality":"auto","tint":"natural","musicStyle":"glow"}' '{"light":90,"size":125,"speed":80,"count":6,"quality":"auto","tint":"blue","musicStyle":"piano"}'
