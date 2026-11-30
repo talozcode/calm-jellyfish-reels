@@ -32,11 +32,19 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_HOURS: '11,17,23'
           PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}   # Tal approved the wording 29/11/2026
+      - name: One question comment on each long video once it is public (Tal 30/11/2026)
+        if: ${{ !inputs.dry_run }}
+        continue-on-error: true
+        run: python3 youtube_comment.py
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Save the log
         if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "reel-poster"; git config user.email "actions@users.noreply.github.com"
-          git add posted.json yt_posted.json 2>/dev/null; git diff --cached --quiet || { git commit -m "posted $(date -u +%F)"; git pull --rebase -q; git push; }
+          git add posted.json yt_posted.json yt_long.json 2>/dev/null; git diff --cached --quiet || { git commit -m "posted $(date -u +%F)"; git pull --rebase -q; git push; }
       - name: Remove the posted video from the release (Tal 28/11/2026, no need to keep it)
         if: ${{ !inputs.dry_run }}
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', REPO: '${{ github.repository }}' }

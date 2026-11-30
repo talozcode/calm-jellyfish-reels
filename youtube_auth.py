@@ -5,7 +5,7 @@ Nothing secret is printed or written anywhere else. Standard library only."""
 import base64, hashlib, http.server, json, os, secrets, socket, subprocess, urllib.parse, urllib.request
 VAULT = os.path.expanduser('~/.config/claude-vault')
 c = json.load(open(os.path.join(VAULT, 'calmjellyfish-youtube-client.json')))['installed']
-SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube'
+SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl'
 s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
 redirect = f'http://127.0.0.1:{port}/'
 verifier = secrets.token_urlsafe(64); state = secrets.token_urlsafe(16)
