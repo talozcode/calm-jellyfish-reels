@@ -30,7 +30,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_HOURS: '11,17,23'
+          YT_HOURS: '1,5,9,13,17,21'   # Tal 30/11/2026: 6 Shorts a day (08, 12, 16, 20, 00, 04 Bangkok)
           PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}   # Tal approved the wording 29/11/2026
       - name: One question comment on each long video once it is public (Tal 30/11/2026)
         if: ${{ !inputs.dry_run }}

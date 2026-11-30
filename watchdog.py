@@ -28,7 +28,8 @@ for name, log, hours, wf in [('Reel', 'posted.json', 2.75, 'post.yml'), ('Story'
             except urllib.error.HTTPError as e: actions.append(f'Could not start {wf}: {e.code}.')
 
 # Shorts: the newest 11/17/23 UTC slot that ended more than 90 minutes ago must have a Short from within 40 minutes before it
-slots = [now.replace(hour=h, minute=12, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in (23, 17, 11)]
+YT_HOURS = [int(h) for h in os.environ.get('YT_HOURS', '1,5,9,13,17,21').split(',')]   # same slots as post.yml
+slots = [now.replace(hour=h, minute=12, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in YT_HOURS]
 slot = max(s for s in slots if s < now - dt.timedelta(minutes=90))   # reported for one slot only: a missed Short is not retried
 shorts = load('yt_posted.json'); last_short = at(shorts[-1]['at']) if shorts else None
 if not last_short or last_short < slot - dt.timedelta(minutes=40):
