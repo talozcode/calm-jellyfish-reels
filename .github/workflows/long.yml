@@ -36,6 +36,9 @@ jobs:
             -c:v libx264 -profile:v high -preset veryfast -crf 18 -g 120 -c:a aac -b:a 192k -ar 48000 -movflags +faststart long.mp4
           ffmpeg -loglevel error -y -ss $((S/6)) -i long.mp4 -frames:v 1 -vf scale=1280:720 -q:v 2 thumb.jpg
           ls -la long.mp4 thumb.jpg
+          # 01/12/2026: never upload a broken file (the piano hour came out as 2252 frames): frames must match 60 per second
+          F=$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 long.mp4); echo "frames $F of $((S*60))"
+          [ "$F" -ge $((S*60*98/100)) ] || { echo "long.mp4 has only $F frames: not uploading"; exit 1; }
       - name: Upload to YouTube
         run: python3 youtube_long.py
         env:

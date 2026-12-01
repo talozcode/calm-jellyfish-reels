@@ -15,9 +15,22 @@ echo "$(date) recording $SECS s, setup $SETUP, variant $VARIANT, publish ${PUBLI
 # 30/11/2026 (Tal: "the youtube video is quite low quality"): frame by frame at 2560x1440, 60 fps, hardware H.264 (record_fixed.mjs);
 # the music is recorded in real time from the same page; joined here with frame n at n/60 s, then split under GitHub's 2 GB.
 # WebCodecs: the aquarium waits while the encoder is busy, so no frame is ever dropped (30/11: the MediaRecorder test dropped 4% = jumps)
+if [ -n "${PARTS_FROM:-}" ]; then   # re-send already made parts (01/12: the repaired piano hour) instead of recording
+  cp "$PARTS_FROM"/part-*.mkv "$DIR"/
+else
 OUT_V="$DIR/video.h264" OUT_A="$DIR/audio.webm" SECONDS=$((SECS + 10)) W=2560 H=1440 VBR=24000000 SETUP="$SETUP" caffeinate -is node "$AQ/reels/record_fixed.mjs" "$PW"
-ffmpeg -loglevel error -y -fflags +genpts -f h264 -framerate 60 -i "$DIR/video.h264" -i "$DIR/audio.webm" -map 0:v -map 1:a -c copy -bsf:v "setts=ts=N/(60*TB)" "$DIR/recording.mkv" && rm -f "$DIR/video.h264" "$DIR/audio.webm"
+# 01/12/2026: MediaRecorder's WebM music timestamps wrap every 65.5 s, so copying it piled all the music at the end of the hour
+# (GitHub then made a 2252-frame file; YouTube stuck at "0% uploaded"). The music is now decoded and every sample gets its true
+# time (asetpts=N/SR/TB), then encoded to Opus.
+ffmpeg -loglevel error -y -i "$DIR/audio.webm" -af "asetpts=N/SR/TB" -c:a libopus -b:a 192k "$DIR/audio.mka"
+ffmpeg -loglevel error -y -fflags +genpts -f h264 -framerate 60 -i "$DIR/video.h264" -i "$DIR/audio.mka" -map 0:v -map 1:a -c copy -bsf:v "setts=ts=N/(60*TB)" "$DIR/recording.mkv" && rm -f "$DIR/video.h264" "$DIR/audio.webm" "$DIR/audio.mka"
 ffmpeg -loglevel error -y -i "$DIR/recording.mkv" -c copy -f segment -segment_time 420 -reset_timestamps 1 "$DIR/part-%02d.mkv"
+fi
+# every part must carry music spread through it (about 50 packets a second); stop before anything is sent if not
+for f in "$DIR"/part-*.mkv; do
+  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); n=$(ffprobe -v error -select_streams a -show_entries packet=pts_time -of csv "$f" | wc -l | tr -d ' ')
+  python3 -c "import sys; sys.exit(0 if $n >= 40*$d else 1)" || { echo "$(date) $(basename $f): only $n music packets in $d s: stopped"; exit 1; }
+done
 GHTOK=$(git -C "$HERE" remote get-url origin | sed -E 's#https://([^@]*)@.*#\1#; s#^[^:]*:##')
 API=https://api.github.com/repos/talozcode/calm-jellyfish-reels
 RID=$(curl -s -X POST -H "Authorization: Bearer $GHTOK" $API/releases -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\",\"body\":\"Long video parts (recorded on the Mac)\",\"prerelease\":true}" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
