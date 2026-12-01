@@ -16,7 +16,7 @@ echo "$(date) recording $SECS s, setup $SETUP, variant $VARIANT, publish ${PUBLI
 # the music is recorded in real time from the same page; joined here with frame n at n/60 s, then split under GitHub's 2 GB.
 # WebCodecs: the aquarium waits while the encoder is busy, so no frame is ever dropped (30/11: the MediaRecorder test dropped 4% = jumps)
 if [ -n "${PARTS_FROM:-}" ]; then   # re-send already made parts (01/12: the repaired piano hour) instead of recording
-  cp "$PARTS_FROM"/part-*.mkv "$DIR"/
+  cp -l "$PARTS_FROM"/part-*.mkv "$DIR"/   # hard links: no extra disk
 else
 OUT_V="$DIR/video.h264" OUT_A="$DIR/audio.webm" SECONDS=$((SECS + 10)) W=2560 H=1440 VBR=24000000 SETUP="$SETUP" caffeinate -is node "$AQ/reels/record_fixed.mjs" "$PW"
 # 01/12/2026: MediaRecorder's WebM music timestamps wrap every 65.5 s, so copying it piled all the music at the end of the hour
