@@ -61,6 +61,14 @@ times = [dt.datetime.fromisoformat(e['publish_at'].replace('Z', '+00:00')) if e.
 if not any(abs((t - now).total_seconds()) < 3.5 * 86400 for t in times):
     problems.append('No long video published or scheduled within 3.5 days: the Mac recording (Mon/Wed/Fri 01:30 Bangkok, plugged in) may not have run.')
 
+# Instagram posting token (Tal 03/12/2026): a re-authorisation once blocked the old token and 4 posts were lost. Catch it within the hour.
+if os.environ.get('IG_ACCESS_TOKEN'):
+    try:
+        urllib.request.urlopen(f"https://graph.facebook.com/v24.0/{os.environ['IG_USER_ID']}/content_publishing_limit?fields=quota_usage&access_token={os.environ['IG_ACCESS_TOKEN']}", timeout=30).read()
+    except urllib.error.HTTPError as e:
+        problems.append('Instagram posting token is rejected: ' + e.read().decode()[:200] + ' Posting will fail until a new token is put in the GitHub secret IG_ACCESS_TOKEN (and ~/.config/claude-vault/calmjellyfish-instagram.env).')
+    except Exception as e: problems.append(f'Instagram token check could not run: {e}')
+
 # failed runs of the posting workflows in the last 3 h
 for r in gh('actions/runs?per_page=30')['workflow_runs']:
     t = dt.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00'))
