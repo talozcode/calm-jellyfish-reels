@@ -23,7 +23,10 @@ OUT_V="$DIR/video.h264" OUT_A="$DIR/audio.webm" SECONDS=$((SECS + 10)) W=2560 H=
 # (GitHub then made a 2252-frame file; YouTube stuck at "0% uploaded"). The music is now decoded and every sample gets its true
 # time (asetpts=N/SR/TB), then encoded to Opus.
 ffmpeg -loglevel error -y -i "$DIR/audio.webm" -af "asetpts=N/SR/TB" -c:a libopus -b:a 192k "$DIR/audio.mka"
-ffmpeg -loglevel error -y -fflags +genpts -f h264 -framerate 60 -i "$DIR/video.h264" -i "$DIR/audio.mka" -map 0:v -map 1:a -c copy -bsf:v "setts=ts=N/(60*TB)" "$DIR/recording.mkv" && rm -f "$DIR/video.h264" "$DIR/audio.webm" "$DIR/audio.mka"
+# 02/12: picture first on its own (raw H.264 gets its times here), then joined with the music; joining raw H.264 and music in one
+# step still left the music at the end (the 01/12 fix alone failed on three recordings; this is the way the repair tool does it)
+ffmpeg -loglevel error -y -fflags +genpts -f h264 -framerate 60 -i "$DIR/video.h264" -map 0:v -c copy -bsf:v "setts=ts=N/(60*TB)" "$DIR/video.mkv"
+ffmpeg -loglevel error -y -i "$DIR/video.mkv" -i "$DIR/audio.mka" -map 0:v -map 1:a -c copy "$DIR/recording.mkv" && rm -f "$DIR/video.h264" "$DIR/video.mkv" "$DIR/audio.webm" "$DIR/audio.mka"
 ffmpeg -loglevel error -y -i "$DIR/recording.mkv" -c copy -f segment -segment_time 420 -reset_timestamps 1 "$DIR/part-%02d.mkv"
 fi
 # every part must carry music spread through it (about 50 packets a second); stop before anything is sent if not
