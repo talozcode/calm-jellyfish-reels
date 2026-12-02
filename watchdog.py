@@ -18,7 +18,7 @@ def ago(t): return f'{(now - t).total_seconds() / 3600:.1f} h ago'
 problems, actions = [], []
 running = {r['path'].split('/')[-1] for r in gh('actions/runs?per_page=20')['workflow_runs'] if r['status'] != 'completed'}
 
-for name, log, hours, wf in [('Reel', 'posted.json', 2.75, 'post.yml'), ('Story', 'storied.json', 4.75, 'stories.yml')]:
+for name, log, hours, wf in [('Reel', 'posted.json', 4.75, 'post.yml'), ('Story', 'storied.json', 4.75, 'stories.yml')]:
     last = at(load(log)[-1]['at'])
     if now - last > dt.timedelta(hours=hours):
         problems.append(f'{name}s late: last one {ago(last)} (should be every {round(hours - 0.75)} h).')
