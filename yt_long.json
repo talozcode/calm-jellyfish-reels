@@ -102,7 +102,8 @@
   "at": "2026-12-02 06:24 UTC",
   "release": "long-20261202-0858",
   "hours": "1 Hour",
-  "publish_at": "2026-12-02T14:00:00Z"
+  "publish_at": "2026-12-04T14:00:00Z",
+  "note": "02/12 Tal: mixed colours, moved from 02/12 to 04/12 (swap with the blue piano)"
  },
  {
   "id": "qdKTZRUS-8M",
@@ -111,6 +112,7 @@
   "at": "2026-12-02 08:55 UTC",
   "release": "long-20261202-0953",
   "hours": "1 Hour",
-  "publish_at": "2026-12-04T14:00:00Z"
+  "publish_at": "2026-12-02T14:00:00Z",
+  "note": "02/12 Tal: single blue, moved from 04/12 to tonight"
  }
 ]
