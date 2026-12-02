@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 F = '/System/Library/Fonts/Supplemental/Iowan Old Style.ttc'; INK = (236, 247, 253, 255)
 def make(video, text, out):
     tmp = tempfile.mkdtemp(); best = None
-    for t in range(7, 56, 4):
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout or 60)
+    for t in (range(7, 56, 4) if dur > 30 else range(5, 12)):   # 02/12/2026: 18 s hook reels, after the start line fades and before the end line
         p = os.path.join(tmp, f'{t}.png')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(t), '-i', video, '-frames:v', '1', '-vf', 'scale=540:960', p], check=True)
         a = np.asarray(Image.open(p).convert('L'), dtype=float)

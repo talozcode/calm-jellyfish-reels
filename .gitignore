@@ -1,8 +1,9 @@
 .DS_Store
 .left
-.work/
-logs/
-reels/*.mp4
 .skipped
 .venv/
+.work/
 __pycache__/
+insights/reels-*.json
+logs/
+reels/*.mp4

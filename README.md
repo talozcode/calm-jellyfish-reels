@@ -46,3 +46,7 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
   Nightly: launchd com.calmjellyfish.long-video runs long_nightly.sh Mon/Wed/Fri 01:30 (skips on battery), publishes 14:00 UTC same day.
   Growth: Shorts link the newest public long video; the newest long video published "now" becomes the channel trailer;
   channel home has sections for the three playlists.
+
+## 02/12/2026: hook test (Insights said viewers leave after ~3 s)
+- 10 short reels `hook-301..310` (18 s, one or two big jellyfish, line at the start + "send this to someone" line at the end), made with `HOOK=1 PREFIX=hook LEN=18 BANK=2026-12-02-hook-reels python3 reels/make_bank.py 301 310` in the jellyfish project; release.py burns the lines; queue alternates old, hook, old, hook.
+- Compare after ~3 days of posts: `python3 insights/pull.py && python3 insights/compare.py` (IG_INSIGHTS_TOKEN from the vault). 15 s reels earlier beat 60 s on reach, shares, saves.
