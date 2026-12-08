@@ -69,6 +69,19 @@ if os.environ.get('IG_ACCESS_TOKEN'):
         problems.append('Instagram posting token is rejected: ' + e.read().decode()[:200] + ' Posting will fail until a new token is put in the GitHub secret IG_ACCESS_TOKEN (and ~/.config/claude-vault/calmjellyfish-instagram.env).')
     except Exception as e: problems.append(f'Instagram token check could not run: {e}')
 
+# Public repo and public video links (Tal 04/12/2026): the repo was switched to private and Instagram could not fetch any reel for a day.
+try:
+    urllib.request.urlopen(f'https://api.github.com/repos/{REPO}', timeout=30).read()   # no token on purpose: 404 when private
+except urllib.error.HTTPError as e:
+    if e.code == 404: problems.append(f'The GitHub repo {REPO} is no longer public, so Instagram cannot fetch the videos. Make it public again (Settings, General, Change visibility).')
+except Exception as e: problems.append(f'Public repo check could not run: {e}')
+done = {p['file'] for p in load('posted.json')}
+nxt = [q['file'] for q in load('queue.json') if q['file'] not in done][:3]
+def public(f):
+    try: return urllib.request.urlopen(urllib.request.Request(f'https://github.com/{REPO}/releases/download/reels/{f}', method='HEAD'), timeout=30).status == 200
+    except Exception: return False
+if nxt and not any(public(f) for f in nxt): problems.append('None of the next reels (' + ', '.join(nxt) + ') can be downloaded without a login, so the next post will fail.')
+
 # failed runs of the posting workflows in the last 3 h
 for r in gh('actions/runs?per_page=30')['workflow_runs']:
     t = dt.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00'))
