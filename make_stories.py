@@ -17,7 +17,7 @@ for i in range(1, 9):   # wallpapers: scale to 1080 wide, keep the middle 1920 r
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(MEDIA, '2026-11-28-wallpapers', f'calm-jellyfish-wallpaper-0{i}-v2.jpg'),
                         '-vf', 'scale=1080:-2,crop=1080:1920', '-q:v', '2', out], check=True)
     items.append({'file': f, 'kind': 'image', 'from': f'wallpaper 0{i}'})
-for k, n in enumerate(range(31, 81), 9):   # clips from the 1 minute masters
+for k, n in enumerate(list(range(31, 81)) + list(range(81, 141)), 9):   # clips from the 1 minute masters (81 to 140 added 11/12/2026 when the 58 stories ran out)
     master = os.path.join(MEDIA, '2026-11-28-reels-60s', f'reel-{n:03d}.mp4')
     if not os.path.exists(master): continue
     f = f'story-{k:03d}.mp4'; out = os.path.join(OUT, f)
