@@ -11,7 +11,7 @@ OUT = os.path.join(MEDIA, '2026-11-29-stories'); os.makedirs(OUT, exist_ok=True)
 src = open(os.path.join(here, 'release.py')).read().split("queue, posted =")[0]; exec(src)   # api(), release(), REPO, TOKEN
 
 items = []
-for i in range(1, 9):   # wallpapers: scale to 1080 wide, keep the middle 1920 rows
+for i in []:   # wallpapers off (Tal 11/12/2026: stories are videos only; old range(1, 9)): scale to 1080 wide, keep the middle 1920 rows
     f = f'story-{i:03d}.jpg'; out = os.path.join(OUT, f)
     if not os.path.exists(out):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(MEDIA, '2026-11-28-wallpapers', f'calm-jellyfish-wallpaper-0{i}-v2.jpg'),
