@@ -1,7 +1,7 @@
 name: Post a reel
 on:
   schedule:   # every 4 hours = 6 a day (Tal 02/12/2026: "lets do 6 reels a day"; was every 2 h). Same slots as the 6 Shorts.
-    - cron: '12 1-23/4 * * *'   # 08:12, 12:12, 16:12, 20:12, 00:12, 04:12 Bangkok
+    - cron: '12 1,9,17 * * *'   # 08:12, 16:12, 00:12 Bangkok (Tal 11/12/2026: 3 reels a day, was 6)
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Upload but do not publish', type: boolean, default: false }
@@ -18,7 +18,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          MIN_GAP_HOURS: '3'   # the Mac starts this every 4 h on time; a late GitHub backup run within 3 h of a post skips
+          MIN_GAP_HOURS: '6'   # the Mac starts this every 4 h on time; a late GitHub backup run within 3 h of a post skips
       - name: ffmpeg for the YouTube upscale (installed only if the machine lacks it)
         if: ${{ !inputs.dry_run }}
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
@@ -30,7 +30,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_HOURS: '1,5,9,13,17,21'   # Tal 30/11/2026: 6 Shorts a day (08, 12, 16, 20, 00, 04 Bangkok)
+          YT_HOURS: '1,9,17'   # Tal 11/12/2026: 3 a day, same slots as the reels (08, 16, 00 Bangkok)
           PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}   # Tal approved the wording 29/11/2026
       - name: One question comment on each long video once it is public (Tal 30/11/2026)
         if: ${{ !inputs.dry_run }}

@@ -18,7 +18,7 @@ def ago(t): return f'{(now - t).total_seconds() / 3600:.1f} h ago'
 problems, actions = [], []
 running = {r['path'].split('/')[-1] for r in gh('actions/runs?per_page=20')['workflow_runs'] if r['status'] != 'completed'}
 
-for name, log, hours, wf in [('Reel', 'posted.json', 4.75, 'post.yml'), ('Story', 'storied.json', 4.75, 'stories.yml')]:
+for name, log, hours, wf in [('Reel', 'posted.json', 8.75, 'post.yml'), ('Story', 'storied.json', 4.75, 'stories.yml')]:
     last = at(load(log)[-1]['at'])
     if now - last > dt.timedelta(hours=hours):
         problems.append(f'{name}s late: last one {ago(last)} (should be every {round(hours - 0.75)} h).')
@@ -28,7 +28,7 @@ for name, log, hours, wf in [('Reel', 'posted.json', 4.75, 'post.yml'), ('Story'
             except urllib.error.HTTPError as e: actions.append(f'Could not start {wf}: {e.code}.')
 
 # Shorts: the newest 11/17/23 UTC slot that ended more than 90 minutes ago must have a Short from within 40 minutes before it
-YT_HOURS = [int(h) for h in os.environ.get('YT_HOURS', '1,5,9,13,17,21').split(',')]   # same slots as post.yml
+YT_HOURS = [int(h) for h in os.environ.get('YT_HOURS', '1,9,17').split(',')]   # same slots as post.yml
 slots = [now.replace(hour=h, minute=12, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in YT_HOURS]
 slot = max(s for s in slots if s < now - dt.timedelta(minutes=90))   # reported for one slot only: a missed Short is not retried
 shorts = load('yt_posted.json'); last_short = at(shorts[-1]['at']) if shorts else None
