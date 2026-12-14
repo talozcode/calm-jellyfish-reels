@@ -43,7 +43,8 @@ if q['file'] in couple_order:
     tags = caps['couple_hashtags'][n % len(caps['couple_hashtags'])]
 assert len(tags) <= 5
 follow = (caps.get('follow_caption', '') + '\n\n') if caps.get('follow_caption') else ''   # Tal 28/11/2026: "do the follow up"
-caption = f"{first}\n\n{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
+share = (caps['share_caption'] + '\n\n') if caps.get('share_caption') else ''   # 14/12/2026: shares by message count most for reach
+caption = f"{first}\n\n{share}{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
 
 # Instagram fetches the reel from the public release (its on-screen line is already burned in by release.py upload)
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')
@@ -51,16 +52,30 @@ overlay = None
 lines = caps.get('overlays') or []; order = [x['file'] for x in queue if x['file'] >= 'reel-031.mp4']
 if lines and q['file'] in order: overlay = lines[order.index(q['file']) % len(lines)]
 if q['file'] in couple_order: overlay = first
+if q['file'].startswith('hook-'):   # the opening line burned in by release.py (same rule), logged for the 14/12/2026 send-line test
+    j = int(q['file'][5:8]); hk = [x['file'] for x in queue if x['file'].startswith('hook-')]
+    if j >= 335: kk = [2, 5][((j - 335) // 2) % 2] if (j - 335) % 2 == 0 else [1, 7, 8, 3, 6][((j - 335) // 2) % 5]
+    else: kk = [1, 7, 8, 3, 6][hk.index(q['file']) % 5]
+    overlay = caps['overlays'][kk - 1]
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
 params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
           'audio_name': caps['audio_name'], 'access_token': T}
 cover = url[:-4] + '.jpg'   # the cover with the reel's line (Tal 28/11/2026: option C), when release.py made one
 try: has_cover = urllib.request.urlopen(urllib.request.Request(cover, method='HEAD'), timeout=30).status == 200
 except Exception: has_cover = False
+# Trial reels (14/12/2026): every third reel goes to non-followers first; Instagram shares it with followers only if it does well
+k_trial = int(os.environ.get('TRIAL_EVERY') or 3)   # 0 = never, 1 = every reel
+trial = k_trial > 0 and n % k_trial == 1 % k_trial
+if trial: params['trial_params'] = json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})
+print('trial reel' if trial else 'normal reel')
 if has_cover: params['cover_url'] = cover
 else: params['thumb_offset'] = str(q.get('thumb_offset', 0))
 print('cover', cover if has_cover else 'none (frame at thumb_offset)')
-c = call('POST', f'{API}/{U}/media', params)
+try: c = call('POST', f'{API}/{U}/media', params)
+except SystemExit as e:   # trial reels need a minimum follower count (14/12/2026: refused at 46 followers); post it as a normal reel
+    if not trial or 'trial reel' not in str(e).lower(): raise
+    print('trial refused (not enough followers yet): normal reel'); trial = False; params.pop('trial_params')
+    c = call('POST', f'{API}/{U}/media', params)
 cid = c['id']; print('container', cid, q['file'], 'line:', overlay)
 for i in range(60):
     st = call('GET', f'{API}/{cid}?' + urllib.parse.urlencode({'fields': 'status_code,status', 'access_token': T}))
@@ -72,7 +87,7 @@ print('processed'); print('caption:\n' + caption)
 if DRY: print('DRY_RUN: not published'); sys.exit(0)
 pub = call('POST', f'{API}/{U}/media_publish', {'creation_id': cid, 'access_token': T})
 link = call('GET', f"{API}/{pub['id']}?" + urllib.parse.urlencode({'fields': 'permalink', 'access_token': T})).get('permalink')
-posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay})
+posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial})
 json.dump(posted, open(os.path.join(here, 'posted.json'), 'w'), indent=1)
 left = len(todo) - 1
 print('published', link, '|', left, 'reels left')

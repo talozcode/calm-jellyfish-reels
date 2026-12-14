@@ -11,7 +11,7 @@ import json, os, subprocess, sys, urllib.request, urllib.error
 here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
-BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s', '2026-12-02-hook-reels')]
+BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s', '2026-12-02-hook-reels', '2026-12-14-close-loops')]
 def finished(f):
     """The master file, only once make_bank.py has listed it in bank.json (so a reel still encoding is never uploaded)."""
     for b in BANKS:
@@ -51,7 +51,11 @@ def overlay_for(f):
     if f.startswith('hook-'):   # 02/12/2026 hook test (short reels): an approved line at the start, rotating; the send-it line is added at the end by burn()
         horder = [q['file'] for q in queue if q['file'].startswith('hook-')]
         if f not in horder or not lines: return None, None
-        k = [1, 7, 8, 3, 6][horder.index(f) % 5] - 1; return os.path.join(here, 'overlays', f'{k + 1:02d}.png'), lines[k]
+        i = horder.index(f)
+        if f >= 'hook-335.mp4':   # 14/12/2026 test: every other close-up reel OPENS with a send-it line (shares count most for reach)
+            j = int(f[5:8]) - 335; k = ([2, 5][(j // 2) % 2] if j % 2 == 0 else [1, 7, 8, 3, 6][(j // 2) % 5]) - 1
+        else: k = [1, 7, 8, 3, 6][i % 5] - 1
+        return os.path.join(here, 'overlays', f'{k + 1:02d}.png'), lines[k]
     order = [q['file'] for q in queue if q['file'] >= 'reel-031.mp4']
     if not lines or f not in order: return None, None
     k = order.index(f) % len(lines); return os.path.join(here, 'overlays', f'{k + 1:02d}.png'), lines[k]
@@ -62,8 +66,10 @@ def burn(src, f):
     if f.startswith('hook-'):   # 18 s: start line 0.3 to 3.8 s, "send this to someone" line 12.5 to 18 s
         horder = [q['file'] for q in queue if q['file'].startswith('hook-')]
         cta = os.path.join(here, 'overlays', ['02.png', '05.png'][horder.index(f) % 2])
+        if os.path.basename(png) in ('02.png', '05.png'): cta = os.path.join(here, 'overlays', '03.png')   # opened with a send line: end on "save this"
+        fin = 'fade=t=in:st=0.3:d=0.6:alpha=1,' if f < 'hook-335.mp4' else ''   # 14/12/2026: from hook-335 the line is there from the first frame
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '4', '-i', png, '-framerate', '30', '-loop', '1', '-t', '5.5', '-i', cta,
-            '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.6:alpha=1,fade=t=out:st=3.0:d=0.8:alpha=1[o];[2:v]format=rgba,setpts=PTS+12.5/TB,fade=t=in:st=12.5:d=0.8:alpha=1,fade=t=out:st=16.9:d=0.9:alpha=1[c];[0:v][o]overlay=0:0:eof_action=pass[a];[a][c]overlay=0:0:eof_action=pass,format=yuv420p[v]',
+            '-filter_complex', '[1:v]format=rgba,' + fin + 'fade=t=out:st=3.0:d=0.8:alpha=1[o];[2:v]format=rgba,setpts=PTS+12.5/TB,fade=t=in:st=12.5:d=0.8:alpha=1,fade=t=out:st=16.9:d=0.9:alpha=1[c];[0:v][o]overlay=0:0:eof_action=pass[a];[a][c]overlay=0:0:eof_action=pass,format=yuv420p[v]',
             '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
         print('  hook lines', os.path.basename(png), os.path.basename(cta)); return out
     # Tal 28/11/2026 "do the follow up": the follow line fades in at 52 s and stays to the end (the opening line is back as the reel loops)
