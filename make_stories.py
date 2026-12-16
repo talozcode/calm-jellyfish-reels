@@ -27,6 +27,22 @@ for k, n in enumerate(list(range(31, 81)) + list(range(81, 141)), 9):   # clips 
             '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
     items.append({'file': f, 'kind': 'video', 'from': f'reel-{n:03d} at 30 to 45 s'})
 
+# One-colour stories (Tal 16/12/2026: "all of our stories are colorful jellyfish. we need some one color as well"):
+# blue, violet, pink, green and amber masters, every other story among those not posted yet.
+mono = []
+for k, n in enumerate([254, 252, 255, 276, 251, 258, 253, 256, 284, 260, 264, 270, 286, 291, 262], 201):
+    master = os.path.join(MEDIA, '2026-11-28-reels-60s', f'reel-{n:03d}.mp4')
+    f = f'story-{k:03d}.mp4'; out = os.path.join(OUT, f)
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '30', '-t', '15', '-i', master,
+            '-af', 'afade=t=in:st=0:d=0.6,afade=t=out:st=13.5:d=1.5', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20',
+            '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+    mono.append({'file': f, 'kind': 'video', 'from': f'reel-{n:03d} at 30 to 45 s, one colour'})
+posted = {s['file'] for s in json.load(open(os.path.join(here, 'storied.json')))}
+left = [s for s in items if s['file'] not in posted]; mleft = [s for s in mono if s['file'] not in posted]
+mixed = [s for i in range(max(len(left), len(mleft))) for s in (mleft[i:i + 1] + left[i:i + 1])]
+items = [s for s in items + mono if s['file'] in posted] + mixed
+
 old = {s['file'] for s in json.load(open(os.path.join(here, 'stories.json')))} if os.path.exists(os.path.join(here, 'stories.json')) else set()
 json.dump(items, open(os.path.join(here, 'stories.json'), 'w'), indent=1)
 done = {s['file'] for s in json.load(open(os.path.join(here, 'storied.json')))} if os.path.exists(os.path.join(here, 'storied.json')) else set()
