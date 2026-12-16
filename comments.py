@@ -9,6 +9,11 @@ DRY = os.environ.get('DRY_RUN') == '1'
 ME = 'calm_jellyfish'
 REPLIES = ['Thank you, glad it brought you a calm moment 🌊', 'So glad you liked it 🤍', 'Thank you for watching 🪼',
            'Happy it helped you slow down a little 🌙', 'Thank you, see you in the next calm minute 🌊']
+ASKED = {'name': ['love that name 🫧', 'ok that suits them 😂🪼', 'adding it to the list 🫧'],
+         'which': ['good pick 🪼💗', 'love that one 💙', 'ooh good choice 🪼'],
+         'colour': ['love that colour for today ✨', 'good one 💙🫧', 'ooh noted 🩷🪼']}
+try: ASK_OF = {x['media_id']: x.get('ask') for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'posted.json')))}
+except Exception: ASK_OF = {}
 SPAM = re.compile(r'send me|forward|frward|promot|collab|dm (me|us)|check (my|our)|http|www\.|\.com|follow (me|back)|earn|crypto|giveaway', re.I)
 
 def call(method, path, **p):
@@ -32,7 +37,7 @@ for m in media:
             continue
         if bare_mention: continue   # a friend tagging a friend: no reply needed
         if any(r.get('username') == ME for r in c.get('replies', {}).get('data', [])): continue
-        msg = REPLIES[sum(map(ord, c['id'])) % len(REPLIES)]
+        pool = ASKED.get(ASK_OF.get(m['id']), REPLIES); msg = pool[sum(map(ord, c['id'])) % len(pool)]
         print('reply', who, repr(text[:60]), '->', msg)
         if not DRY: call('POST', f"{c['id']}/replies", message=msg)
         done += 1

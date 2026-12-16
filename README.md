@@ -50,3 +50,8 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
 ## 02/12/2026: hook test (Insights said viewers leave after ~3 s)
 - 10 short reels `hook-301..310` (18 s, one or two big jellyfish, line at the start + "send this to someone" line at the end), made with `HOOK=1 PREFIX=hook LEN=18 BANK=2026-12-02-hook-reels python3 reels/make_bank.py 301 310` in the jellyfish project; release.py burns the lines; queue alternates old, hook, old, hook.
 - Compare after ~3 days of posts: `python3 insights/pull.py && python3 insights/compare.py` (IG_INSIGHTS_TOKEN from the vault). 15 s reels earlier beat 60 s on reach, shares, saves.
+
+## 16/12/2026: questions in captions (Tal: "use all three questions")
+Every other reel asks "name this jellyfish" (one-jellyfish reels) / "which one are you today?" or "what colour is your brain today?"
+instead of the send line (post.py; `ask` in posted.json; `count` in queue.json, added from the Mac's bank.json files: new queue entries
+need it too). comments.py answers with replies that fit the question. Compare comments and shares ~23/12.

@@ -111,5 +111,11 @@
   ]
  ],
  "share_caption": "Send this to someone who needs a calm minute.",
- "share_status": "Added 14/12/2026 (Tal: \"do 1-5\", item 3: lines people send to friends)"
+ "share_status": "Added 14/12/2026 (Tal: \"do 1-5\", item 3: lines people send to friends)",
+ "questions": {
+  "name": "name this jellyfish 🫧",
+  "which": "which one are you today? 🪼",
+  "colour": "what colour is your brain today? 🩷💙💚"
+ },
+ "questions_status": "APPROVED by Tal 16/12/2026; every other reel asks one instead of the send line"
 }

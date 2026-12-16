@@ -57,6 +57,12 @@ if q['file'].startswith('hook-'):   # the opening line burned in by release.py (
     if j >= 335: kk = [2, 5][((j - 335) // 2) % 2] if (j - 335) % 2 == 0 else [1, 7, 8, 3, 6][((j - 335) // 2) % 5]
     else: kk = [1, 7, 8, 3, 6][hk.index(q['file']) % 5]
     overlay = caps['overlays'][kk - 1]
+# Tal 16/12/2026: every other reel asks one of three questions instead of "send this" (never on reels whose burned line says "send")
+ask = None; asks = caps.get('questions') or {}
+if asks and posted and not posted[-1].get('ask') and q['file'] not in couple_order and 'send' not in (overlay or '').lower():
+    opts = ['name' if q.get('count') == 1 else 'which', 'colour']   # "name this jellyfish" only when there is one
+    ask = opts[sum(1 for x in posted if x.get('ask')) % 2]
+    caption = f"{first}\n\n{asks[ask]}\n\n{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
 params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
           'audio_name': caps['audio_name'], 'access_token': T}
@@ -87,7 +93,7 @@ print('processed'); print('caption:\n' + caption)
 if DRY: print('DRY_RUN: not published'); sys.exit(0)
 pub = call('POST', f'{API}/{U}/media_publish', {'creation_id': cid, 'access_token': T})
 link = call('GET', f"{API}/{pub['id']}?" + urllib.parse.urlencode({'fields': 'permalink', 'access_token': T})).get('permalink')
-posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial})
+posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask})
 json.dump(posted, open(os.path.join(here, 'posted.json'), 'w'), indent=1)
 left = len(todo) - 1
 print('published', link, '|', left, 'reels left')
