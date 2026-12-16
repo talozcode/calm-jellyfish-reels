@@ -42,9 +42,11 @@ if q['file'] in couple_order:
     first = caps['couple_lines'][couple_order.index(q['file']) % len(caps['couple_lines'])]
     tags = caps['couple_hashtags'][n % len(caps['couple_hashtags'])]
 assert len(tags) <= 5
+# Tal 16/12/2026: every third reel says it is a free website you can touch (never a trial reel: those are n % 3 == 1)
+site = caps['web_line'] if caps.get('web_line') and n % 3 == 2 else caps['site_line']
 follow = (caps.get('follow_caption', '') + '\n\n') if caps.get('follow_caption') else ''   # Tal 28/11/2026: "do the follow up"
 share = (caps['share_caption'] + '\n\n') if caps.get('share_caption') else ''   # 14/12/2026: shares by message count most for reach
-caption = f"{first}\n\n{share}{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
+caption = f"{first}\n\n{share}{follow}{site}\n\n" + ' '.join('#' + t for t in tags)
 
 # Instagram fetches the reel from the public release (its on-screen line is already burned in by release.py upload)
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')
@@ -62,7 +64,7 @@ ask = None; asks = caps.get('questions') or {}
 if asks and posted and not posted[-1].get('ask') and q['file'] not in couple_order and 'send' not in (overlay or '').lower():
     opts = ['name' if q.get('count') == 1 else 'which', 'colour']   # "name this jellyfish" only when there is one
     ask = opts[sum(1 for x in posted if x.get('ask')) % 2]
-    caption = f"{first}\n\n{asks[ask]}\n\n{follow}{caps['site_line']}\n\n" + ' '.join('#' + t for t in tags)
+    caption = f"{first}\n\n{asks[ask]}\n\n{follow}{site}\n\n" + ' '.join('#' + t for t in tags)
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
 params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
           'audio_name': caps['audio_name'], 'access_token': T}
