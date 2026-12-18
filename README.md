@@ -55,3 +55,8 @@ Posts one reel a day to Instagram **@calm_jellyfish** (calmjellyfish.com). Tal d
 Every other reel asks "name this jellyfish" (one-jellyfish reels) / "which one are you today?" or "what colour is your brain today?"
 instead of the send line (post.py; `ask` in posted.json; `count` in queue.json, added from the Mac's bank.json files: new queue entries
 need it too). comments.py answers with replies that fit the question. Compare comments and shares ~23/12.
+
+## 18/12/2026: orbit reels (Tal: "orbit is default. make reels with it.")
+orbit-NNN.mp4 (18 s) from the website's orbit camera, made in the jellyfish project (reels/make_orbit_reels.py, bank media/2026-12-18-orbit-reels).
+Kind 'tank' (approved tank first lines); release.py burns them like the hook reels (approved opening line + send/save line at the end);
+post.py logs the same line. Four queued 18/12, alternating with close-ups. Compare reach with insights/compare.py after a few days.
