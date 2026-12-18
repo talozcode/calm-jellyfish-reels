@@ -48,6 +48,11 @@ def overlay_for(f):
         if not cl or f not in corder: return None, None
         k = corder.index(f) % len(cl); return os.path.join(here, 'overlays', f'couple-{k + 1:02d}.png'), cl[k]
     lines = caps.get('overlays') or []
+    if f.startswith('orbit-'):   # 18/12/2026 orbit reels (18 s, like the hook reels): an approved line from the first frame, rotating; send/save line at the end
+        oorder = [q['file'] for q in queue if q['file'].startswith('orbit-')]
+        if f not in oorder or not lines: return None, None
+        k = [1, 7, 8, 3, 6][oorder.index(f) % 5] - 1
+        return os.path.join(here, 'overlays', f'{k + 1:02d}.png'), lines[k]
     if f.startswith('hook-'):   # 02/12/2026 hook test (short reels): an approved line at the start, rotating; the send-it line is added at the end by burn()
         horder = [q['file'] for q in queue if q['file'].startswith('hook-')]
         if f not in horder or not lines: return None, None
@@ -63,11 +68,11 @@ def burn(src, f):
     png, text = overlay_for(f)
     if png is None: return src
     os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', f)
-    if f.startswith('hook-'):   # 18 s: start line 0.3 to 3.8 s, "send this to someone" line 12.5 to 18 s
-        horder = [q['file'] for q in queue if q['file'].startswith('hook-')]
+    if f.startswith(('hook-', 'orbit-')):   # 18 s: start line 0.3 to 3.8 s, "send this to someone" line 12.5 to 18 s (orbit reels too, 18/12/2026)
+        horder = [q['file'] for q in queue if q['file'].startswith(f[:f.index('-') + 1])]
         cta = os.path.join(here, 'overlays', ['02.png', '05.png'][horder.index(f) % 2])
         if os.path.basename(png) in ('02.png', '05.png'): cta = os.path.join(here, 'overlays', '03.png')   # opened with a send line: end on "save this"
-        fin = 'fade=t=in:st=0.3:d=0.6:alpha=1,' if f < 'hook-335.mp4' else ''   # 14/12/2026: from hook-335 the line is there from the first frame
+        fin = 'fade=t=in:st=0.3:d=0.6:alpha=1,' if f.startswith('hook-') and f < 'hook-335.mp4' else ''   # 14/12/2026: from hook-335 the line is there from the first frame
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '4', '-i', png, '-framerate', '30', '-loop', '1', '-t', '5.5', '-i', cta,
             '-filter_complex', '[1:v]format=rgba,' + fin + 'fade=t=out:st=3.0:d=0.8:alpha=1[o];[2:v]format=rgba,setpts=PTS+12.5/TB,fade=t=in:st=12.5:d=0.8:alpha=1,fade=t=out:st=16.9:d=0.9:alpha=1[c];[0:v][o]overlay=0:0:eof_action=pass[a];[a][c]overlay=0:0:eof_action=pass,format=yuv420p[v]',
             '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)

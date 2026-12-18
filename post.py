@@ -59,6 +59,9 @@ if q['file'].startswith('hook-'):   # the opening line burned in by release.py (
     if j >= 335: kk = [2, 5][((j - 335) // 2) % 2] if (j - 335) % 2 == 0 else [1, 7, 8, 3, 6][((j - 335) // 2) % 5]
     else: kk = [1, 7, 8, 3, 6][hk.index(q['file']) % 5]
     overlay = caps['overlays'][kk - 1]
+if q['file'].startswith('orbit-'):   # 18/12/2026 orbit reels: the opening line burned in by release.py (same rule)
+    ok = [x['file'] for x in queue if x['file'].startswith('orbit-')]
+    overlay = caps['overlays'][[1, 7, 8, 3, 6][ok.index(q['file']) % 5] - 1]
 # Tal 16/12/2026: every other reel asks one of three questions instead of "send this" (never on reels whose burned line says "send")
 ask = None; asks = caps.get('questions') or {}
 if asks and posted and not posted[-1].get('ask') and q['file'] not in couple_order and 'send' not in (overlay or '').lower():
