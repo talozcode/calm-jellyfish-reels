@@ -690,10 +690,22 @@
   "count": 1
  },
  {
+  "file": "orbit-405.mp4",
+  "kind": "tank",
+  "thumb_offset": 3000,
+  "count": 3
+ },
+ {
   "file": "hook-346.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
   "count": 1
+ },
+ {
+  "file": "orbit-408.mp4",
+  "kind": "tank",
+  "thumb_offset": 3000,
+  "count": 4
  },
  {
   "file": "hook-347.mp4",
@@ -702,10 +714,22 @@
   "count": 1
  },
  {
+  "file": "orbit-409.mp4",
+  "kind": "tank",
+  "thumb_offset": 3000,
+  "count": 3
+ },
+ {
   "file": "hook-348.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
   "count": 1
+ },
+ {
+  "file": "orbit-411.mp4",
+  "kind": "tank",
+  "thumb_offset": 3000,
+  "count": 3
  },
  {
   "file": "hook-349.mp4",
