@@ -11,7 +11,7 @@ import json, os, subprocess, sys, urllib.request, urllib.error
 here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
-BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s', '2026-12-02-hook-reels', '2026-12-14-close-loops', '2026-12-18-orbit-reels')]
+BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s', '2026-12-02-hook-reels', '2026-12-14-close-loops', '2026-12-18-orbit-reels', '2026-12-18-orbit-reels-v56')]
 def finished(f):
     """The master file, only once make_bank.py has listed it in bank.json (so a reel still encoding is never uploaded)."""
     for b in BANKS:
