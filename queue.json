@@ -705,37 +705,49 @@
   "file": "orbit-424.mp4",
   "kind": "tank",
   "thumb_offset": 3000,
-  "count": 3
+  "count": 3,
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The camera drifts round them."
  },
  {
   "file": "hook-347.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K1"
  },
  {
   "file": "orbit-425.mp4",
   "kind": "tank",
   "thumb_offset": 3000,
-  "count": 3
+  "count": 3,
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The camera drifts round them."
  },
  {
   "file": "hook-348.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K2"
  },
  {
   "file": "orbit-431.mp4",
   "kind": "tank",
   "thumb_offset": 3000,
-  "count": 3
+  "count": 3,
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The camera drifts round them."
  },
  {
   "file": "hook-349.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K3"
  },
  {
   "file": "orbit-405.mp4",
@@ -747,7 +759,9 @@
   "file": "hook-350.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K4"
  },
  {
   "file": "orbit-408.mp4",
@@ -759,174 +773,376 @@
   "file": "hook-351.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K5"
  },
  {
   "file": "orbit-409.mp4",
   "kind": "tank",
   "thumb_offset": 3000,
-  "count": 3
+  "count": 3,
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The camera drifts round them."
  },
  {
   "file": "hook-352.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K6"
  },
  {
   "file": "orbit-411.mp4",
   "kind": "tank",
   "thumb_offset": 3000,
-  "count": 3
+  "count": 3,
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The camera drifts round them."
  },
  {
   "file": "hook-353.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K7"
  },
  {
   "file": "hook-354.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K8"
  },
  {
   "file": "hook-355.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K9"
  },
  {
   "file": "hook-356.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K10"
  },
  {
   "file": "hook-357.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K1"
  },
  {
   "file": "hook-358.mp4",
   "kind": "closeup",
   "thumb_offset": 0,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K2"
  },
  {
   "file": "hook-316.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K3"
  },
  {
   "file": "hook-317.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K4"
  },
  {
   "file": "hook-318.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 2
+  "count": 2,
+  "fmt": "line",
+  "line": "K5"
  },
  {
   "file": "hook-319.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K6"
  },
  {
   "file": "hook-320.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K7"
  },
  {
   "file": "hook-321.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K8"
  },
  {
   "file": "hook-322.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K9"
  },
  {
   "file": "hook-323.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K10"
  },
  {
   "file": "hook-324.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K1"
  },
  {
   "file": "hook-325.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 2
+  "count": 2,
+  "fmt": "line",
+  "line": "K2"
  },
  {
   "file": "hook-326.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K3"
  },
  {
   "file": "hook-327.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 2
+  "count": 2,
+  "fmt": "line",
+  "line": "K4"
  },
  {
   "file": "hook-328.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 2
+  "count": 2,
+  "fmt": "line",
+  "line": "K5"
  },
  {
   "file": "hook-329.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K6"
  },
  {
   "file": "hook-330.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K7"
  },
  {
   "file": "hook-331.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 2
+  "count": 2,
+  "fmt": "line",
+  "line": "K8"
  },
  {
   "file": "hook-332.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K9"
  },
  {
   "file": "hook-333.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K10"
  },
  {
   "file": "hook-334.mp4",
   "kind": "closeup",
   "thumb_offset": 1500,
-  "count": 1
+  "count": 1,
+  "fmt": "line",
+  "line": "K1"
+ },
+ {
+  "file": "tank-502.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 One, alone in deep blue water.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-503.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Ten of them, in no hurry at all.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-504.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under violet light.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-505.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Close enough to see the edge move.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-506.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Three, with soft piano.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-507.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The light changing colour, very slowly.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-508.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Amber light, like the end of a long afternoon.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-510.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Five, and almost silent.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-511.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The camera drifts round them.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-512.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Green water, one slow bell.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-513.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Pink light and four quiet ones.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-514.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A full tank, strings playing.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-515.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Brighter than usual, for a heavy day.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-516.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Darker than usual, for sleep.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-517.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 One big one, very close.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-518.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Six, with the sound of a distant shore.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-519.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The slowest swim speed I have.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-520.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Blue light, slow breath music.",
+  "thumb_offset": 6000,
+  "count": 0
  }
 ]

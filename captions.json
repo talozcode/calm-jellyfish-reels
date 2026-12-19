@@ -119,5 +119,115 @@
   "which": "which one are you today? 🪼",
   "colour": "what colour is your brain today? 🩷💙💚"
  },
- "questions_status": "APPROVED by Tal 16/12/2026; every other reel asks one instead of the send line"
+ "questions_status": "APPROVED by Tal 16/12/2026; every other reel asks one instead of the send line",
+ "growth_status": "APPROVED by Tal 19/12/2026 (\"approve all\"): growth plan codes P, M, K, F, R, T, V, C",
+ "tank_follow": "Follow for a different tank every night.",
+ "lines": {
+  "M1": "I tapped one. Watch the other.",
+  "M2": "I built a little aquarium on the internet for anyone who needs a break.",
+  "M3": "I made the jellyfish answer each other when you touch them.",
+  "M4": "It looked like this a month ago.",
+  "M5": "You can turn the camera now. I just added this.",
+  "M6": "The music is made live in your browser. It never quite repeats.",
+  "M7": "Someone I've never met sent $2 to keep it running. Thank you.",
+  "M8": "It's free, there's nothing to download, and it's still there tonight.",
+  "K1": "You don't have to figure everything out tonight.",
+  "K2": "I know today was a lot. You don't need to reply.",
+  "K3": "Nothing is waiting for you here.",
+  "K4": "You got through today. That counts.",
+  "K5": "Slow is still moving.",
+  "K6": "It's okay to rest before you're finished.",
+  "K7": "Some days are for drifting.",
+  "K8": "No one here needs anything from you.",
+  "K9": "Your shoulders can come down now.",
+  "K10": "Send this to someone who had a long day.",
+  "F1": "No brain. No heart. No bones. Still here after 500 million years.",
+  "F2": "A jellyfish is about 95% water. It just lets the sea carry it.",
+  "F3": "Jellyfish are plankton: the word means \"drifter\". Drifting is the whole plan.",
+  "F4": "One jellyfish can turn itself young again. Starting over is allowed.",
+  "F5": "The four rings in a moon jelly are its gonads. You can see right through it.",
+  "F6": "The glow from one jellyfish won a Nobel Prize.",
+  "R1": "This is a real moon jelly. This one is mine.",
+  "R2": "The real ones move like this too.",
+  "R3": "Real ocean first. Then my tank.",
+  "R4": "I tried to copy this one.",
+  "R5": "Nature made it first.",
+  "R6": "Same drift, different water.",
+  "V1": "Tomorrow's tank: 1 or 2?"
+ },
+ "vote": {
+  "saturday": "You choose tomorrow's tank 🪼 Comment 1 for {a}, 2 for {b}. I'll make the winner for Sunday night.",
+  "sunday": "You picked {w}. Here it is 🪼",
+  "tie": "It was a tie, so I picked. Here's {w} 🪼"
+ },
+ "schedule": {
+  "_note": "Tal 19/12/2026 growth plan. Bangkok weekday. feature = 00:12 Bangkok, night = 08:12 Bangkok. Each list: first format that has a reel waiting.",
+  "feature": {
+   "Mon": [
+    "maker",
+    "line",
+    "tank"
+   ],
+   "Tue": [
+    "line",
+    "tank"
+   ],
+   "Wed": [
+    "maker",
+    "line",
+    "tank"
+   ],
+   "Thu": [
+    "fact",
+    "line",
+    "tank"
+   ],
+   "Fri": [
+    "site",
+    "line",
+    "tank"
+   ],
+   "Sat": [
+    "choice",
+    "line",
+    "tank"
+   ],
+   "Sun": [
+    "real",
+    "line",
+    "tank"
+   ]
+  },
+  "night": {
+   "Mon": [
+    "tank",
+    "line"
+   ],
+   "Tue": [
+    "tank",
+    "line"
+   ],
+   "Wed": [
+    "tank",
+    "line"
+   ],
+   "Thu": [
+    "tank",
+    "line"
+   ],
+   "Fri": [
+    "tank",
+    "line"
+   ],
+   "Sat": [
+    "tank",
+    "line"
+   ],
+   "Sun": [
+    "winner",
+    "tank",
+    "line"
+   ]
+  }
+ }
 }

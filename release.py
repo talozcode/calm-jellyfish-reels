@@ -11,7 +11,7 @@ import json, os, subprocess, sys, urllib.request, urllib.error
 here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); TAG = 'reels'
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_PAT_TALOZCODE')
-BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s', '2026-12-02-hook-reels', '2026-12-14-close-loops', '2026-12-18-orbit-reels', '2026-12-18-orbit-reels-v56')]
+BANKS = [os.path.expanduser('~/Projects/jellyfish-aquarium/media/' + b) for b in ('2026-11-28-reels-60s', '2026-11-28-reels', '2026-11-29-couple-60s', '2026-12-02-hook-reels', '2026-12-14-close-loops', '2026-12-18-orbit-reels', '2026-12-18-orbit-reels-v56', '2026-12-20-tonights-tank')]
 def finished(f):
     """The master file, only once make_bank.py has listed it in bank.json (so a reel still encoding is never uploaded)."""
     for b in BANKS:
@@ -47,6 +47,11 @@ def overlay_for(f):
         cl = caps.get('couple_lines') or []; corder = [q['file'] for q in queue if q['file'].startswith('couple-')]
         if not cl or f not in corder: return None, None
         k = corder.index(f) % len(cl); return os.path.join(here, 'overlays', f'couple-{k + 1:02d}.png'), cl[k]
+    q = next((x for x in queue if x['file'] == f), {})
+    if q.get('fmt'):   # Tal 19/12/2026 growth plan: the queue entry says its format; Tonight's Tank has no text, the others carry one approved line (captions.json "lines")
+        code = q.get('line')
+        if q['fmt'] == 'tank' or not code: return None, None
+        return os.path.join(here, 'overlays', f'{code}.png'), caps['lines'][code]
     lines = caps.get('overlays') or []
     if f.startswith('orbit-'):   # 18/12/2026 orbit reels (18 s, like the hook reels): an approved line from the first frame, rotating; send/save line at the end
         oorder = [q['file'] for q in queue if q['file'].startswith('orbit-')]
@@ -68,6 +73,11 @@ def burn(src, f):
     png, text = overlay_for(f)
     if png is None: return src
     os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', f)
+    if next((x for x in queue if x['file'] == f), {}).get('fmt'):   # growth plan (19/12/2026): one line, 0.3 to 4.6 s, nothing at the end
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '5', '-i', png,
+            '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.6:alpha=1,fade=t=out:st=3.9:d=0.7:alpha=1[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]',
+            '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
+        print('  line', os.path.basename(png), text); return out
     if f.startswith(('hook-', 'orbit-')):   # 18 s: start line 0.3 to 3.8 s, "send this to someone" line 12.5 to 18 s (orbit reels too, 18/12/2026)
         horder = [q['file'] for q in queue if q['file'].startswith(f[:f.index('-') + 1])]
         cta = os.path.join(here, 'overlays', ['02.png', '05.png'][horder.index(f) % 2])

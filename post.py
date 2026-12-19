@@ -30,7 +30,18 @@ if not todo: raise SystemExit('Reel bank is empty: render a new batch (see READM
 def on_release(f):   # Tal 29/11/2026: a reel still rendering must not block posting; take the next one that is uploaded
     try: return urllib.request.urlopen(urllib.request.Request(f"https://github.com/{os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')}/releases/download/reels/{f}", method='HEAD'), timeout=30).status == 200
     except Exception: return False
-q = next((x for x in todo[:15] if on_release(x['file'])), todo[0]); n = len(posted)
+# Tal 19/12/2026 growth plan: the slot (feature 00:12 / night 08:12 Bangkok) and the Bangkok weekday pick the format (captions.json "schedule")
+import datetime as _dt
+bkk = _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=7)
+slot = os.environ.get('SLOT') or ('feature' if bkk.hour < 4 or bkk.hour >= 22 else 'night')
+day = os.environ.get('DAY') or bkk.strftime('%a')
+want = (caps.get('schedule') or {}).get(slot, {}).get(day, [])
+q = None
+for fmt in want:
+    q = next((x for x in todo if x.get('fmt') == fmt and on_release(x['file'])), None)
+    if q: break
+if q is None: q = next((x for x in todo[:15] if on_release(x['file'])), todo[0])
+n = len(posted); print('slot', slot, day, 'wants', want, '->', q['file'], q.get('fmt'))
 if q is not todo[0]: print('not uploaded yet, skipped for now:', ', '.join(x['file'] for x in todo[:todo.index(q)]))
 
 # caption: searchable first line (rotates within the reel's kind), the site line, up to 5 hashtags (rotating sets)
@@ -68,9 +79,17 @@ if asks and posted and not posted[-1].get('ask') and q['file'] not in couple_ord
     opts = ['name' if q.get('count') == 1 else 'which', 'colour']   # "name this jellyfish" only when there is one
     ask = opts[sum(1 for x in posted if x.get('ask')) % 2]
     caption = f"{first}\n\n{asks[ask]}\n\n{follow}{site}\n\n" + ' '.join('#' + t for t in tags)
+if q.get('fmt'):   # growth plan caption (19/12/2026): one invitation, the approved Tonight's Tank line or a searchable first line
+    follow = caps['tank_follow'] + '\n\n'
+    if q['fmt'] in ('tank', 'winner'): first = q.get('tline') or first
+    overlay = caps['lines'].get(q.get('line')) if q.get('line') else None
+    if q['fmt'] != 'tank':
+        caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None
+    else:   # A for the test: today's asks around the same line
+        caption = f"{first}\n\n{asks[ask] if ask else share.strip()}\n\n{follow}{site}\n\n" + ' '.join('#' + t for t in tags) if (ask or share) else caption
 # Tal 19/12/2026 caption test (growth plan): A = the current caption (send/question + follow + site), B = one invitation only (first line + follow line + hashtags). Order A B B A by posted count; logged as 'ab' in posted.json
 ab = 'ABBA'[n % 4]
-if os.environ.get('NO_AB') != '1' and ab == 'B' and follow and q['file'] not in couple_order:
+if os.environ.get('NO_AB') != '1' and ab == 'B' and follow and q['file'] not in couple_order and q.get('fmt') == 'tank':   # 19/12: the test runs only inside Tonight's Tank
     caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None
 else: ab = 'A'
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
@@ -103,7 +122,7 @@ print('processed'); print('caption:\n' + caption)
 if DRY: print('DRY_RUN: not published'); sys.exit(0)
 pub = call('POST', f'{API}/{U}/media_publish', {'creation_id': cid, 'access_token': T})
 link = call('GET', f"{API}/{pub['id']}?" + urllib.parse.urlencode({'fields': 'permalink', 'access_token': T})).get('permalink')
-posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask, 'ab': ab})
+posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask, 'ab': ab, 'fmt': q.get('fmt'), 'slot': slot})
 json.dump(posted, open(os.path.join(here, 'posted.json'), 'w'), indent=1)
 left = len(todo) - 1
 print('published', link, '|', left, 'reels left')
