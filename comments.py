@@ -7,8 +7,8 @@ import os, re, json, time, calendar, urllib.request, urllib.parse, urllib.error
 T, U, API = os.environ['IG_ACCESS_TOKEN'], os.environ['IG_USER_ID'], 'https://graph.facebook.com/v24.0'
 DRY = os.environ.get('DRY_RUN') == '1'
 ME = 'calm_jellyfish'
-REPLIES = ['Thank you, glad it brought you a calm moment 🌊', 'So glad you liked it 🤍', 'Thank you for watching 🪼',
-           'Happy it helped you slow down a little 🌙', 'Thank you, see you in the next calm minute 🌊']
+REPLIES = ["thank you, I'm really glad it helped 🤍", "I'll put that in a tank 🪼", "that one's my favourite too 🌙",   # Tal 19/12/2026 approved C1-C5 (maker voice)
+           "I'm glad you found it. It's there whenever you need it 🌊", 'thank you for watching it with me 🫧']
 ASKED = {'name': ['love that name 🫧', 'ok that suits them 😂🪼', 'adding it to the list 🫧'],
          'which': ['good pick 🪼💗', 'love that one 💙', 'ooh good choice 🪼'],
          'colour': ['love that colour for today ✨', 'good one 💙🫧', 'ooh noted 🩷🪼']}
