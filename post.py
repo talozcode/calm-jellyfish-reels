@@ -81,7 +81,7 @@ if asks and posted and not posted[-1].get('ask') and q['file'] not in couple_ord
     caption = f"{first}\n\n{asks[ask]}\n\n{follow}{site}\n\n" + ' '.join('#' + t for t in tags)
 if q.get('fmt'):   # growth plan caption (19/12/2026): one invitation, the approved Tonight's Tank line or a searchable first line
     follow = caps['tank_follow'] + '\n\n'
-    if q['fmt'] in ('tank', 'winner'): first = q.get('tline') or first
+    if q['fmt'] in ('tank', 'winner', 'cuts'): first = q.get('tline') or first   # cuts: Tal 20/12/2026 caption "Six moments from tonight's tank"
     overlay = caps['lines'].get(q.get('line')) if q.get('line') else None
     if q['fmt'] != 'tank':
         caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None

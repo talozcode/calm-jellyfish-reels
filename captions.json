@@ -161,39 +161,46 @@
   "tie": "It was a tie, so I picked. Here's {w} 🪼"
  },
  "schedule": {
-  "_note": "Tal 19/12/2026 growth plan. Bangkok weekday. feature = 00:12 Bangkok, night = 08:12 Bangkok. Each list: first format that has a reel waiting.",
+  "_note": "Tal 19/12/2026 growth plan. Bangkok weekday. feature = 00:12 Bangkok, night = 08:12 Bangkok. Each list: first format that has a reel waiting. 20/12: 'cuts' (six-shot Reels, Tal: 'need much more of these') before 'line' in the feature slot.",
   "feature": {
    "Mon": [
     "maker",
+    "cuts",
     "line",
     "tank"
    ],
    "Tue": [
+    "cuts",
     "line",
     "tank"
    ],
    "Wed": [
     "maker",
+    "cuts",
     "line",
     "tank"
    ],
    "Thu": [
     "fact",
+    "cuts",
     "line",
     "tank"
    ],
    "Fri": [
     "site",
+    "cuts",
     "line",
     "tank"
    ],
    "Sat": [
     "choice",
+    "cuts",
     "line",
     "tank"
    ],
    "Sun": [
     "real",
+    "cuts",
     "line",
     "tank"
    ]
