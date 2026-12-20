@@ -25,7 +25,7 @@ if posted and not DRY:
     if time.time() - last < gap * 3600:
         print(f"Last post was at {posted[-1]['at']}, under {gap:g} h ago. Nothing posted."); open(os.path.join(here, '.skipped'), 'w').write('1'); sys.exit(0)
 done = {p['file'] for p in posted}
-todo = [q for q in queue if q['file'] not in done]
+todo = [q for q in queue if q['file'] not in done and not q.get('hold')]   # "hold": true = Tal has not said post yet (Santa hat Reel, 20/12/2026)
 if not todo: raise SystemExit('Reel bank is empty: render a new batch (see README).')
 def on_release(f):   # Tal 29/11/2026: a reel still rendering must not block posting; take the next one that is uploaded
     try: return urllib.request.urlopen(urllib.request.Request(f"https://github.com/{os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')}/releases/download/reels/{f}", method='HEAD'), timeout=30).status == 200
@@ -36,11 +36,16 @@ bkk = _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=7)
 slot = os.environ.get('SLOT') or ('feature' if bkk.hour < 4 or bkk.hour >= 22 else 'night')
 day = os.environ.get('DAY') or bkk.strftime('%a')
 want = (caps.get('schedule') or {}).get(slot, {}).get(day, [])
-q = None
-for fmt in want:
-    q = next((x for x in todo if x.get('fmt') == fmt and on_release(x['file'])), None)
-    if q: break
-if q is None: q = next((x for x in todo[:15] if on_release(x['file'])), todo[0])
+# Tal 20/12/2026: a Reel with "on": "YYYY-MM-DD" (Bangkok date) and optional "slot" posts only in that slot on that day (the Santa hat Reel: Christmas Eve evening in Europe = 00:12 Bangkok on 25/12) and is kept out of every other pick
+today = os.environ.get('TODAY') or bkk.strftime('%Y-%m-%d')
+dated = [x for x in todo if x.get('on')]
+todo = [x for x in todo if not x.get('on') or x['on'] == today]
+q = next((x for x in dated if x['on'] == today and x.get('slot', 'feature') == slot and on_release(x['file'])), None)
+if q is None:
+    for fmt in want:
+        q = next((x for x in todo if not x.get('on') and x.get('fmt') == fmt and on_release(x['file'])), None)
+        if q: break
+if q is None: q = next((x for x in todo[:15] if not x.get('on') and on_release(x['file'])), None) or next(x for x in todo if not x.get('on'))
 n = len(posted); print('slot', slot, day, 'wants', want, '->', q['file'], q.get('fmt'))
 if q is not todo[0]: print('not uploaded yet, skipped for now:', ', '.join(x['file'] for x in todo[:todo.index(q)]))
 
@@ -48,6 +53,7 @@ if q is not todo[0]: print('not uploaded yet, skipped for now:', ', '.join(x['fi
 lines = caps['first_lines'].get(q['kind']) or caps['first_lines']['tank']   # couple reels have kind 'couple'; their line is set below (fix 30/11)
 first = lines[(n // 2) % len(lines)] if q['kind'] == 'closeup' else lines[n % len(lines)]
 tags = caps['hashtag_sets'][n % len(caps['hashtag_sets'])]
+if q.get('tags'): tags = q['tags']   # a Reel's own hashtags (the Santa hat Reel)
 couple_order = [x['file'] for x in queue if x['file'].startswith('couple-')]   # couple reels (Tal 29/11/2026): the line is the first line
 if q['file'] in couple_order:
     first = caps['couple_lines'][couple_order.index(q['file']) % len(caps['couple_lines'])]
@@ -81,7 +87,7 @@ if asks and posted and not posted[-1].get('ask') and q['file'] not in couple_ord
     caption = f"{first}\n\n{asks[ask]}\n\n{follow}{site}\n\n" + ' '.join('#' + t for t in tags)
 if q.get('fmt'):   # growth plan caption (19/12/2026): one invitation, the approved Tonight's Tank line or a searchable first line
     follow = caps['tank_follow'] + '\n\n'
-    if q['fmt'] in ('tank', 'winner', 'cuts'): first = q.get('tline') or first   # cuts: Tal 20/12/2026 caption "Six moments from tonight's tank"
+    if q['fmt'] in ('tank', 'winner', 'cuts', 'xmas'): first = q.get('tline') or first   # cuts: Tal 20/12/2026 caption "Six moments from tonight's tank"
     overlay = caps['lines'].get(q.get('line')) if q.get('line') else None
     if q['fmt'] != 'tank':
         caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None

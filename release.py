@@ -96,7 +96,7 @@ def burn(src, f):
         '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M',
         '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
     print('  line', os.path.basename(png), text); return out
-todo = [q['file'] for q in queue if q['file'] not in posted]
+todo = [q['file'] for q in queue if q['file'] not in posted and not q.get('hold')]   # held Reels are not uploaded (Tal 20/12/2026)
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'upload':
     r = release(); have = {a['name'] for a in r['assets']}

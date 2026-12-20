@@ -1,5 +1,23 @@
 [
  {
+  "file": "xmas-hat.mp4",
+  "kind": "xmas",
+  "fmt": "xmas",
+  "tline": "Jelly Christmas 🪼🎄",
+  "thumb_offset": 3500,
+  "count": 1,
+  "on": "2026-12-25",
+  "slot": "feature",
+  "tags": [
+   "jellyfish",
+   "christmas",
+   "christmasvibes",
+   "jellyfishaquarium",
+   "relaxing"
+  ],
+  "hold": true
+ },
+ {
   "file": "reel-006.mp4",
   "kind": "closeup",
   "thumb_offset": 2000,
