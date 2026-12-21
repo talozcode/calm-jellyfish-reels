@@ -1049,6 +1049,42 @@
   "tint": "violet"
  },
  {
+  "file": "tank-524.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Five under violet light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "violet"
+ },
+ {
+  "file": "tank-521.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under blue light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "blue"
+ },
+ {
+  "file": "tank-523.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A bigger crowd under violet light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "violet"
+ },
+ {
+  "file": "tank-522.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under pink light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "pink"
+ },
+ {
   "file": "orbit-424.mp4",
   "kind": "tank",
   "thumb_offset": 3000,

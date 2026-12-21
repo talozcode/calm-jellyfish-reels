@@ -240,5 +240,17 @@
     "line"
    ]
   }
+ },
+ "tank_line": {
+  "text": "A different tank every night",
+  "png": "overlays/TANK-v2.png",
+  "status": "approved by Tal 21/12/2026: \"yes to all, captions approved, add the line and pins\""
+ },
+ "tank_extra_captions": {
+  "T21": "Tonight's Tank 🪼 A small crowd under blue light.",
+  "T22": "Tonight's Tank 🪼 A small crowd under pink light.",
+  "T23": "Tonight's Tank 🪼 A bigger crowd under violet light.",
+  "T24": "Tonight's Tank 🪼 Five under violet light.",
+  "status": "approved by Tal 21/12/2026"
  }
 }

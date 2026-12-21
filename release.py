@@ -50,7 +50,9 @@ def overlay_for(f):
     q = next((x for x in queue if x['file'] == f), {})
     if q.get('fmt'):   # Tal 19/12/2026 growth plan: the queue entry says its format; Tonight's Tank has no text, the others carry one approved line (captions.json "lines")
         code = q.get('line')
-        if q['fmt'] == 'tank' or not code: return None, None
+        if q['fmt'] == 'tank':   # Tal 21/12/2026 "add the line": a small "A different tank every night" for the first 6 s, high and clear of the jellyfish
+            return os.path.join(here, 'overlays', 'TANK-v2.png'), 'A different tank every night'
+        if not code: return None, None
         return os.path.join(here, 'overlays', f'{code}.png'), caps['lines'][code]
     lines = caps.get('overlays') or []
     if f.startswith('orbit-'):   # 18/12/2026 orbit reels (18 s, like the hook reels): an approved line from the first frame, rotating; send/save line at the end
@@ -73,6 +75,10 @@ def burn(src, f):
     png, text = overlay_for(f)
     if png is None: return src
     os.makedirs(os.path.join(here, '.work'), exist_ok=True); out = os.path.join(here, '.work', f)
+    if os.path.basename(png) == 'TANK-v2.png':   # from the first frame to 6 s, then fades (watch time is about 3 s; later a jellyfish can swim into it)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '6.5', '-i', png, '-filter_complex', '[1:v]format=rgba,fade=t=out:st=5.5:d=0.8:alpha=1[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]',
+            '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
+        print('  tank line'); return out
     if next((x for x in queue if x['file'] == f), {}).get('fmt'):   # growth plan (19/12/2026): one line, 0.3 to 4.6 s, nothing at the end
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-framerate', '30', '-loop', '1', '-t', '5', '-i', png,
             '-filter_complex', '[1:v]format=rgba,fade=t=in:st=0.3:d=0.6:alpha=1,fade=t=out:st=3.9:d=0.7:alpha=1[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]',
@@ -111,6 +117,7 @@ if cmd == 'upload':
     # covers (Tal 28/11/2026: option C, the reel's own line): reel-NNN.jpg next to each 1 minute reel
     for f in todo:
         jpg = f[:-4] + '.jpg'; k, text = overlay_for(f)
+        if k is not None and os.path.basename(k) == 'TANK-v2.png': continue   # Tonight's Tank keeps a text-free cover
         if k is None or jpg in have or f not in have: continue
         src = finished(f)
         if not src: continue
@@ -122,6 +129,7 @@ elif cmd == 'reburn':   # Tal 28/11/2026: put the follow line on the reels alrea
     r = release(); assets = {a['name']: a for a in r['assets']}
     for f in todo:
         if f not in assets or overlay_for(f)[0] is None: continue
+        if os.environ.get('ONLY_FMT') and next((x for x in queue if x['file'] == f), {}).get('fmt') != os.environ['ONLY_FMT']: continue   # e.g. ONLY_FMT=tank (21/12/2026)
         src = finished(f)
         if not src: continue
         out = burn(src, f)
