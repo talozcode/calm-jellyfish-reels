@@ -1025,6 +1025,17 @@
   "ab": "B"
  },
  {
+  "file": "tank-694-v2.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A full tank, strings playing.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "violet",
+  "ab": "B",
+  "test": "violet, NINE jellyfish, short caption: the repost of tank-694 (damaged on Instagram 21/12, deleted 22/12). Does nine work like six?"
+ },
+ {
   "file": "tank-544.mp4",
   "kind": "tank",
   "fmt": "tank",
