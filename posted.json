@@ -896,7 +896,13 @@
   "caption": "Relaxing jellyfish video to slow down with.\n\nwhat colour is your brain today? \ud83e\ude77\ud83d\udc99\ud83d\udc9a\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #relaxingmusic #sleepvideo #mindfulness #anxietyrelief",
   "overlay": "Save this for a stressful day",
   "trial": false,
-  "ask": "colour"
+  "ask": "colour",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-343.mp4",
