@@ -110,7 +110,7 @@ if q.get('fmt'):   # growth plan caption (19/12/2026): one invitation, the appro
     else:   # A for the test: today's asks around the same line
         caption = f"{first}\n\n{asks[ask] if ask else share.strip()}\n\n{follow}{site}\n\n" + ' '.join('#' + t for t in tags) if (ask or share) else caption
 # Tal 19/12/2026 caption test (growth plan): A = the current caption (send/question + follow + site), B = one invitation only (first line + follow line + hashtags). Order A B B A by posted count; logged as 'ab' in posted.json
-ab = 'ABBA'[n % 4]
+ab = q.get('ab') or 'ABBA'[n % 4]   # 22/12/2026: a queue item may fix its caption ("ab": "A" or "B") so a test changes one thing at a time
 if os.environ.get('NO_AB') != '1' and ab == 'B' and follow and q['file'] not in couple_order and q.get('fmt') == 'tank':   # 19/12: the test runs only inside Tonight's Tank
     caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None
 else: ab = 'A'

@@ -1014,13 +1014,110 @@
   "tint": "blue"
  },
  {
+  "file": "tank-525.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under amber light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "amber",
+  "test": "amber, the same scene as 504 and 618",
+  "ab": "B"
+ },
+ {
   "file": "tank-544.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 A small crowd under violet light.",
   "thumb_offset": 6000,
   "count": 0,
-  "tint": "violet"
+  "tint": "violet",
+  "test": "violet, six, a different scene",
+  "ab": "B"
+ },
+ {
+  "file": "tank-522.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under pink light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "pink",
+  "test": "pink, the same scene",
+  "ab": "B"
+ },
+ {
+  "file": "tank-565.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under amber light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "amber",
+  "test": "amber, six, the second scene",
+  "ab": "B"
+ },
+ {
+  "file": "tank-584.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under violet light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "violet",
+  "test": "violet, six, third scene, caption A",
+  "ab": "A"
+ },
+ {
+  "file": "tank-526.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Amber light, like the end of a long afternoon.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "amber",
+  "test": "amber, five",
+  "ab": "B"
+ },
+ {
+  "file": "tank-524.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Five under violet light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "violet",
+  "test": "violet, five"
+ },
+ {
+  "file": "tank-650.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Five, and almost silent.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "amber",
+  "test": "amber, five, breath"
+ },
+ {
+  "file": "tank-523.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A bigger crowd under violet light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "violet",
+  "test": "violet, eight"
+ },
+ {
+  "file": "tank-566.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Amber light, like the end of a long afternoon.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "amber",
+  "test": "amber, five, take 2"
  },
  {
   "file": "tank-603.mp4",
@@ -1038,51 +1135,6 @@
   "tline": "Tonight's Tank 🪼 Pink light and four quiet ones.",
   "thumb_offset": 6000,
   "count": 0
- },
- {
-  "file": "tank-584.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 A small crowd under violet light.",
-  "thumb_offset": 6000,
-  "count": 0,
-  "tint": "violet"
- },
- {
-  "file": "tank-524.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 Five under violet light.",
-  "thumb_offset": 6000,
-  "count": 0,
-  "tint": "violet"
- },
- {
-  "file": "tank-521.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 A small crowd under blue light.",
-  "thumb_offset": 6000,
-  "count": 0,
-  "tint": "blue"
- },
- {
-  "file": "tank-523.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 A bigger crowd under violet light.",
-  "thumb_offset": 6000,
-  "count": 0,
-  "tint": "violet"
- },
- {
-  "file": "tank-522.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 A small crowd under pink light.",
-  "thumb_offset": 6000,
-  "count": 0,
-  "tint": "pink"
  },
  {
   "file": "orbit-424.mp4",
@@ -1298,38 +1350,6 @@
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 One big one, very close.",
-  "thumb_offset": 6000,
-  "count": 0
- },
- {
-  "file": "tank-518.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 Six, with the sound of a distant shore.",
-  "thumb_offset": 6000,
-  "count": 0
- },
- {
-  "file": "tank-519.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 The slowest swim speed I have.",
-  "thumb_offset": 6000,
-  "count": 0
- },
- {
-  "file": "tank-589.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 Two, passing each other.",
-  "thumb_offset": 6000,
-  "count": 0
- },
- {
-  "file": "tank-555.mp4",
-  "kind": "tank",
-  "fmt": "tank",
-  "tline": "Tonight's Tank 🪼 Brighter than usual, for a heavy day.",
   "thumb_offset": 6000,
   "count": 0
  },
@@ -1588,5 +1608,47 @@
   "tline": "A kaleidoscope of jellyfish 🪼",
   "thumb_offset": 4500,
   "count": 0
+ },
+ {
+  "file": "tank-518.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Six, with the sound of a distant shore.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-519.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 The slowest swim speed I have.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-589.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Two, passing each other.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-555.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Brighter than usual, for a heavy day.",
+  "thumb_offset": 6000,
+  "count": 0
+ },
+ {
+  "file": "tank-521.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 A small crowd under blue light.",
+  "thumb_offset": 6000,
+  "count": 0,
+  "tint": "blue",
+  "test": "blue, the same scene and colour as tank-618 (posted 22/12): a repeat, kept for last"
  }
 ]
