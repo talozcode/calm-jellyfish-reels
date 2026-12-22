@@ -20,10 +20,27 @@ if str(caps.get('status', '')).startswith('DRAFT') and not DRY:
     print('Captions are still a draft (waiting for Tal). Nothing posted.'); sys.exit(0)
 # never two posts too close together (the Mac and GitHub can both post; Tal's extra runs pass MIN_GAP_HOURS=2)
 gap = float(os.environ.get('MIN_GAP_HOURS', '12'))
+import calendar, datetime as _dt
+now = float(os.environ.get('NOW_TS') or time.time())   # NOW_TS: tests only
+last = calendar.timegm(time.strptime(posted[-1]['at'], '%Y-%m-%d %H:%M UTC')) if posted else 0
 if posted and not DRY:
-    import calendar; last = calendar.timegm(time.strptime(posted[-1]['at'], '%Y-%m-%d %H:%M UTC'))
-    if time.time() - last < gap * 3600:
+    if now - last < gap * 3600:
         print(f"Last post was at {posted[-1]['at']}, under {gap:g} h ago. Nothing posted."); open(os.path.join(here, '.skipped'), 'w').write('1'); sys.exit(0)
+# ONE POST PER SLOT (22/12/2026). GitHub's own schedule is only the backup for the Mac's on-time start and runs 3 to 6.5 h late. With two slots a day
+# the 6 h gap rule let that late run post an extra Reel (21/12: 17:13 and again 23:31 UTC), which then blocked the on-time 08:12 Bangkok post, so Reels
+# went out at 06:31 and 14:31 Bangkok. Now a run belongs to the latest slot start before it (SLOT_UTC "1:12,17:12") and posts only if nothing has been
+# posted since that start. EXTRA=1 (an extra post Tal asked for) skips this rule.
+slot_start = None
+if os.environ.get('SLOT_UTC'):
+    d0 = _dt.datetime.fromtimestamp(now, _dt.timezone.utc); starts = []
+    for off in (0, -1):
+        for hm in os.environ['SLOT_UTC'].split(','):
+            h, m = map(int, hm.split(':')); t = (d0 + _dt.timedelta(days=off)).replace(hour=h, minute=m, second=0, microsecond=0)
+            if t.timestamp() <= now + 120: starts.append(t)   # a start up to two minutes early still belongs to its slot
+    slot_start = max(starts)
+    if posted and not DRY and os.environ.get('EXTRA') != '1' and last >= slot_start.timestamp() - 300:
+        print(f"The slot that began {slot_start:%Y-%m-%d %H:%M} UTC already has its Reel ({posted[-1]['file']} at {posted[-1]['at']}). Nothing posted.")
+        open(os.path.join(here, '.skipped'), 'w').write('1'); sys.exit(0)
 done = {p['file'] for p in posted}
 todo = [q for q in queue if q['file'] not in done and not q.get('hold')]   # "hold": true = Tal has not said post yet (Santa hat Reel, 20/12/2026)
 if not todo: raise SystemExit('Reel bank is empty: render a new batch (see README).')
@@ -31,8 +48,7 @@ def on_release(f):   # Tal 29/11/2026: a reel still rendering must not block pos
     try: return urllib.request.urlopen(urllib.request.Request(f"https://github.com/{os.environ.get('REPO', 'talozcode/calm-jellyfish-reels')}/releases/download/reels/{f}", method='HEAD'), timeout=30).status == 200
     except Exception: return False
 # Tal 19/12/2026 growth plan: the slot (feature 00:12 / night 08:12 Bangkok) and the Bangkok weekday pick the format (captions.json "schedule")
-import datetime as _dt
-bkk = _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=7)
+bkk = (slot_start or _dt.datetime.fromtimestamp(now, _dt.timezone.utc)) + _dt.timedelta(hours=7)   # a late backup run still posts its own slot's format
 slot = os.environ.get('SLOT') or ('feature' if bkk.hour < 4 or bkk.hour >= 22 else 'night')
 day = os.environ.get('DAY') or bkk.strftime('%a')
 want = (caps.get('schedule') or {}).get(slot, {}).get(day, [])
