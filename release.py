@@ -111,7 +111,12 @@ if cmd == 'upload':
         src = finished(f)
         if not src: print('not rendered yet:', f); continue
         src = burn(src, f)
-        api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", open(src, 'rb').read(), 'video/mp4')
+        data = open(src, 'rb').read()
+        for attempt in (1, 2, 3):   # 22/12/2026: the file on the release must be the whole file (size compared; a short one is removed and sent again)
+            a = api('POST', f"https://uploads.github.com/repos/{REPO}/releases/{r['id']}/assets?name={f}", data, 'video/mp4')
+            if a.get('size') == len(data): break
+            print('  on the release:', a.get('size'), 'bytes, sent:', len(data), '- sending again'); api('DELETE', f"/repos/{REPO}/releases/assets/{a['id']}")
+        else: raise SystemExit(f'{f}: the upload did not arrive whole in three tries')
         print('uploaded', f, os.path.getsize(src) // 1024, 'KB', flush=True); have.add(f)
         if src.startswith(os.path.join(here, '.work')): os.remove(src)
     # covers (Tal 28/11/2026: option C, the reel's own line): reel-NNN.jpg next to each 1 minute reel
@@ -144,6 +149,8 @@ elif cmd == 'fetch':
     urllib.request.urlretrieve(a['browser_download_url'], os.path.join(here, 'reels', f))   # public repo: no auth needed
     print('fetched', f, os.path.getsize(os.path.join(here, 'reels', f)) // 1024, 'KB')
 elif cmd == 'delete-posted':
+    broken = {p['file'] for p in json.load(open(os.path.join(here, 'posted.json'))) if p.get('broken')}   # 22/12/2026: kept for a second post (check_posted.py)
     for a in release()['assets']:
+        if a['name'] in broken: print('kept on the release (broken on Instagram, to post again):', a['name']); continue
         if a['name'] in posted or a['name'][:-4] + '.mp4' in posted: api('DELETE', f"/repos/{REPO}/releases/assets/{a['id']}"); print('removed from release', a['name'])
 else: raise SystemExit(__doc__)

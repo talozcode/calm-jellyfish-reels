@@ -906,7 +906,13 @@
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #breathe #mindfulnessmeditation #selfcare #underwater",
   "overlay": "Send this to someone who needs a quiet minute",
   "trial": false,
-  "ask": null
+  "ask": null,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-344.mp4",
@@ -916,7 +922,13 @@
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nname this jellyfish \ud83e\udee7\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThis is a free website. Tap a jellyfish: calmjellyfish.com (link in bio).\n\n#jellyfish #mindfulmoments #relaxation #calmingvideo #aquarium",
   "overlay": "Leave this on while you study",
   "trial": false,
-  "ask": "name"
+  "ask": "name",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-345.mp4",
@@ -926,7 +938,13 @@
   "caption": "Relaxing jellyfish video to slow down with.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #relaxingvideo #calmingvideo #mindfulness #ambientmusic",
   "overlay": "Send this to someone who had a long day",
   "trial": false,
-  "ask": null
+  "ask": null,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "orbit-405.mp4",
@@ -936,7 +954,13 @@
   "caption": "Relaxing jellyfish aquarium with calm ambient music.\n\nwhat colour is your brain today? \ud83e\ude77\ud83d\udc99\ud83d\udc9a\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #jellyfishaquarium #mindfulmoments #stressrelief #deepsea",
   "overlay": "Watch this before you sleep",
   "trial": false,
-  "ask": "colour"
+  "ask": "colour",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-346.mp4",
@@ -946,7 +970,13 @@
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThis is a free website. Tap a jellyfish: calmjellyfish.com (link in bio).\n\n#jellyfish #calm #meditation #oceanlife #meditationmusic",
   "overlay": "Watch this before you sleep",
   "trial": false,
-  "ask": null
+  "ask": null,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "orbit-408.mp4",
@@ -956,7 +986,13 @@
   "caption": "Jellyfish aquarium to relax, study or fall asleep to.\n\nwhich one are you today? \ud83e\udebc\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #relaxingmusic #sleepvideo #mindfulness #anxietyrelief",
   "overlay": "Breathe out with the jellyfish",
   "trial": false,
-  "ask": "which"
+  "ask": "which",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "orbit-423.mp4",
@@ -966,7 +1002,13 @@
   "caption": "Calming jellyfish video for a slow evening.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #breathe #mindfulnessmeditation #selfcare #underwater",
   "overlay": "Watch this before you sleep",
   "trial": false,
-  "ask": null
+  "ask": null,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-347.mp4",
@@ -979,7 +1021,13 @@
   "ask": null,
   "ab": "A",
   "fmt": "line",
-  "slot": "feature"
+  "slot": "feature",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "tank-502.mp4",
@@ -992,7 +1040,13 @@
   "ask": null,
   "ab": "A",
   "fmt": "tank",
-  "slot": "night"
+  "slot": "night",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "tint-02-v2.mp4",
@@ -1005,7 +1059,13 @@
   "ask": null,
   "ab": "A",
   "fmt": "tint",
-  "slot": "feature"
+  "slot": "feature",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "tank-504.mp4",
@@ -1018,7 +1078,13 @@
   "ask": null,
   "ab": "B",
   "fmt": "tank",
-  "slot": "night"
+  "slot": "night",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "kaleido-01.mp4",
@@ -1031,7 +1097,13 @@
   "ask": null,
   "ab": "A",
   "fmt": "kaleido",
-  "slot": "feature"
+  "slot": "feature",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "tank-694.mp4",
@@ -1044,7 +1116,14 @@
   "ask": "colour",
   "ab": "A",
   "fmt": "tank",
-  "slot": "night"
+  "slot": "night",
+  "ig_check": {
+   "frames": 41,
+   "video_s": 9.67,
+   "audio_s": 18.11,
+   "ok": false
+  },
+  "broken": true
  },
  {
   "file": "tank-618.mp4",
@@ -1057,6 +1136,12 @@
   "ask": null,
   "ab": "B",
   "fmt": "tank",
-  "slot": "night"
+  "slot": "night",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  }
 ]
