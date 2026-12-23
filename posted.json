@@ -876,7 +876,13 @@
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nname this jellyfish \ud83e\udee7\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #jellyfishaquarium #mindfulmoments #stressrelief #deepsea",
   "overlay": "Sound on. Shoulders down.",
   "trial": false,
-  "ask": "name"
+  "ask": "name",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-341.mp4",
