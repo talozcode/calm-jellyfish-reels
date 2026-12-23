@@ -886,7 +886,13 @@
   "caption": "Relaxing jellyfish video to slow down with.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThis is a free website. Tap a jellyfish: calmjellyfish.com (link in bio).\n\n#jellyfish #calm #meditation #oceanlife #meditationmusic",
   "overlay": "Send this to someone who had a long day",
   "trial": false,
-  "ask": null
+  "ask": null,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-342.mp4",
