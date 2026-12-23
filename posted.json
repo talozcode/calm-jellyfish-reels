@@ -1169,5 +1169,24 @@
    "audio_s": 18.11,
    "ok": true
   }
+ },
+ {
+  "file": "tank-525.mp4",
+  "media_id": "17873904558660645",
+  "permalink": "https://www.instagram.com/reel/DhR-zIQIksM/",
+  "at": "2026-12-23 06:27 UTC",
+  "caption": "Tonight's Tank \ud83e\udebc A small crowd under amber light.\n\nFollow for a different tank every night.\n\n#jellyfish #jellyfishaquarium #mindfulmoments #stressrelief #deepsea",
+  "overlay": null,
+  "trial": false,
+  "ask": null,
+  "ab": "B",
+  "fmt": "tank",
+  "slot": "night",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  }
 ]
