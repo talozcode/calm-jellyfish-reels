@@ -1,6 +1,6 @@
 """Watchdog (Tal 30/11/2026: "you should have a task to make sure all was posted in the time its supposed to").
 Runs every hour on GitHub (watchdog.yml), so it works with the Mac off. Checks, from the repo logs and GitHub/YouTube:
-  reels every 2 h, stories every 4 h, Shorts at 11/17/23 UTC, long videos public on time with their question comment,
+  a Reel in each of the two slots, stories every 4 h, a Short with each slot's Reel, long videos public on time with their question comment,
   and failed runs of the posting workflows in the last 3 h.
 If reels or stories are late it starts that workflow once. Any problem goes into ONE open GitHub issue labelled
 "watchdog" (GitHub emails Tal); the issue is closed by the first all-clear check."""
@@ -8,6 +8,7 @@ import datetime as dt, json, os, urllib.error, urllib.parse, urllib.request
 here = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get('REPO', 'talozcode/calm-jellyfish-reels'); GH = os.environ.get('GH_TOKEN', '')
 now = dt.datetime.now(dt.timezone.utc)
+if os.environ.get('NOW'): now = dt.datetime.strptime(os.environ['NOW'], '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc)   # tests only
 def gh(path, data=None, method=None):
     r = urllib.request.Request(f'https://api.github.com/repos/{REPO}/{path}', json.dumps(data).encode() if data is not None else None,
         {'Authorization': 'Bearer ' + GH, 'Accept': 'application/vnd.github+json'}, method=method)
@@ -18,7 +19,21 @@ def ago(t): return f'{(now - t).total_seconds() / 3600:.1f} h ago'
 problems, actions = [], []
 running = {r['path'].split('/')[-1] for r in gh('actions/runs?per_page=20')['workflow_runs'] if r['status'] != 'completed'}
 
-for name, log, hours, wf in [('Reel', 'posted.json', 16.75, 'post.yml'), ('Story', 'storied.json', 4.75, 'stories.yml')]:
+# Reels (23/12/2026): by SLOT, not by gap. The two slots are 8 and 16 hours apart, so the old "more than 16.75 h since the last Reel" rule only
+# noticed a missed 08:12 Bangkok Reel 8.75 hours late. Now: the newest slot that started more than 30 minutes ago must have its Reel; if not, post.yml
+# is started once an hour until it has (post.py posts one Reel per slot, so a second start cannot post twice).
+RSLOTS = [tuple(int(x) for x in s.split(':')) for s in os.environ.get('SLOT_UTC', '1:12,17:12').split(',')]
+rslot = max(t for t in (now.replace(hour=h, minute=m, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h, m in RSLOTS) if t < now - dt.timedelta(minutes=30))
+last_reel = at(load('posted.json')[-1]['at'])
+if last_reel < rslot - dt.timedelta(minutes=5):
+    problems.append(f"Reel missing for the {rslot:%H:%M} UTC slot ({rslot + dt.timedelta(hours=7):%d/%m %H:%M} Bangkok); last one {ago(last_reel)}.")
+    if 'post.yml' in running: actions.append('post.yml is already running.')
+    elif os.environ.get('DRY') != '1':
+        try: gh('actions/workflows/post.yml/dispatches', {'ref': 'main'}, 'POST'); actions.append('Started post.yml once.')
+        except urllib.error.HTTPError as e: actions.append(f'Could not start post.yml: {e.code}.')
+    else: actions.append('(dry run: post.yml would be started)')
+
+for name, log, hours, wf in [('Story', 'storied.json', 4.75, 'stories.yml')]:
     last = at(load(log)[-1]['at'])
     if now - last > dt.timedelta(hours=hours):
         problems.append(f'{name}s late: last one {ago(last)} (should be every {round(hours - 0.75)} h).')
@@ -58,7 +73,8 @@ for e in load('yt_long.json'):
 
 # the Mac records long videos: there should be one public or scheduled within 3.5 days either side of now
 times = [dt.datetime.fromisoformat(e['publish_at'].replace('Z', '+00:00')) if e.get('publish_at') else at(e['at']) for e in load('yt_long.json') if not e.get('withdrawn')]
-if not any(abs((t - now).total_seconds()) < 3.5 * 86400 for t in times):
+# long_paused.txt in the repo = Tal paused the long videos (16/12/2026); without it this line kept the alert open, one comment an hour, from 18/12 to 23/12
+if not os.path.exists(os.path.join(here, 'long_paused.txt')) and not any(abs((t - now).total_seconds()) < 3.5 * 86400 for t in times):
     problems.append('No long video published or scheduled within 3.5 days: the Mac recording (Mon/Wed/Fri 01:30 Bangkok, plugged in) may not have run.')
 
 # Instagram posting token (Tal 03/12/2026): a re-authorisation once blocked the old token and 4 posts were lost. Catch it within the hour.

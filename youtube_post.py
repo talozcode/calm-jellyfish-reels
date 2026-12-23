@@ -1,8 +1,8 @@
 """Post a reel to YouTube @calm_jellyfish as a Short (Tal 29/11/2026: "same concept as instagram", Shorts about 3 a day).
 Runs inside the Instagram post workflow, right after a reel is posted there and before it is removed from the release:
-the same file (opening line and follow line already burned in) goes to YouTube at the hours in YT_HOURS (UTC).
+the same file goes to YouTube with every Reel that was posted (no hour test since 23/12/2026; '.skipped' means Instagram posted nothing).
 Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (repo secrets). FILE=reel-xxx.mp4 posts that file (any hour).
-PRIVACY=public|unlisted|private (default public). YT_HOURS=11,17,23. Log: yt_posted.json (committed by the workflow).
+PRIVACY=public|unlisted|private (default public). LOCAL=<path> uploads a file from disk. Log: yt_posted.json (committed by the workflow).
 Wording: the title is the reel's Instagram first line (approved by Tal); the description swaps the Instagram-only phrases."""
 import json, os, sys, time, urllib.request, urllib.parse, urllib.error
 here = os.path.dirname(os.path.abspath(__file__))
@@ -13,8 +13,8 @@ posted, ytlog, caps = load('posted.json', []), load('yt_posted.json', []), load(
 FILE = os.environ.get('FILE')
 if not FILE:
     if os.path.exists(os.path.join(here, '.skipped')): print('Instagram skipped this slot; nothing for YouTube.'); sys.exit(0)
-    hours = {int(h) for h in os.environ.get('YT_HOURS', '11,17,23').split(',') if h.strip()}
-    if time.gmtime().tm_hour not in hours: print(f'Not a YouTube hour ({time.gmtime().tm_hour} UTC not in {sorted(hours)}).'); sys.exit(0)
+    # 23/12/2026: the hour test is gone. It dated from 6 Reels and 3 Shorts a day; since 19/12 every Reel has a Short, and post.py posts one Reel
+    # per slot. With the test, a Reel that went out late (the backup run, or a start by hand) got NO Short: tank-618 (22/12) and tank-525 (23/12).
     if not posted: sys.exit(0)
     FILE = posted[-1]['file']
 if FILE in {y['file'] for y in ytlog}: print(FILE, 'is already on YouTube.'); sys.exit(0)

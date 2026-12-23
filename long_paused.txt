@@ -1,0 +1,2 @@
+Long videos are PAUSED by Tal since 16/12/2026 ("pause tonight's video"; the Mac job com.calmjellyfish.long-video is unloaded, next step is the weekly 3 h plan).
+While this file exists the watchdog does not ask for a long video every 3.5 days. Delete this file when long videos start again.
