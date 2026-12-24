@@ -1244,5 +1244,25 @@
    "audio_s": 18.11,
    "ok": true
   }
+ },
+ {
+  "claims": "2026-12-24 17:12",
+  "file": "snow-02-amber-jingle.mp4",
+  "media_id": "18184811416450086",
+  "permalink": "https://www.instagram.com/reel/DhVktFDJfII/",
+  "at": "2026-12-24 15:56 UTC",
+  "caption": "It's snowing in the tank tonight \u2744\ufe0f\ud83e\udebc",
+  "overlay": null,
+  "trial": false,
+  "ask": null,
+  "ab": "A",
+  "fmt": "xmas",
+  "slot": "night",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  }
 ]
