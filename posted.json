@@ -866,7 +866,13 @@
   "at": "2026-12-16 01:13 UTC",
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #relaxingvideo #calmingvideo #mindfulness #ambientmusic",
   "overlay": "Send this to someone who needs a quiet minute",
-  "trial": false
+  "trial": false,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-340.mp4",
