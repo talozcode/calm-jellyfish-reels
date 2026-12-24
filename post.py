@@ -38,7 +38,8 @@ if os.environ.get('SLOT_UTC'):
             h, m = map(int, hm.split(':')); t = (d0 + _dt.timedelta(days=off)).replace(hour=h, minute=m, second=0, microsecond=0)
             if t.timestamp() <= now + 120: starts.append(t)   # a start up to two minutes early still belongs to its slot
     slot_start = max(starts)
-    if posted and not DRY and os.environ.get('EXTRA') != '1' and last >= slot_start.timestamp() - 300:
+    claimed = any(p.get('claims') == f"{slot_start:%Y-%m-%d %H:%M}" for p in posted[-3:])   # 24/12/2026: a Reel posted early on Tal's word takes this slot
+    if posted and not DRY and os.environ.get('EXTRA') != '1' and (last >= slot_start.timestamp() - 300 or claimed):
         print(f"The slot that began {slot_start:%Y-%m-%d %H:%M} UTC already has its Reel ({posted[-1]['file']} at {posted[-1]['at']}). Nothing posted.")
         open(os.path.join(here, '.skipped'), 'w').write('1'); sys.exit(0)
 done = {p['file'] for p in posted}
@@ -114,6 +115,7 @@ ab = q.get('ab') or 'ABBA'[n % 4]   # 22/12/2026: a queue item may fix its capti
 if os.environ.get('NO_AB') != '1' and ab == 'B' and follow and q['file'] not in couple_order and q.get('fmt') == 'tank':   # 19/12: the test runs only inside Tonight's Tank
     caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None
 else: ab = 'A'
+if q.get('caption_exact'): caption = q['caption_exact']; ask = None   # 24/12/2026 Tal: "It's snowing in the tank tonight ❄️🪼" this only
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
 params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
           'audio_name': caps['audio_name'], 'access_token': T}
@@ -122,7 +124,7 @@ try: has_cover = urllib.request.urlopen(urllib.request.Request(cover, method='HE
 except Exception: has_cover = False
 # Trial reels (14/12/2026): every third reel goes to non-followers first; Instagram shares it with followers only if it does well
 k_trial = int(os.environ.get('TRIAL_EVERY') or 3)   # 0 = never, 1 = every reel
-trial = k_trial > 0 and n % k_trial == 1 % k_trial
+trial = k_trial > 0 and n % k_trial == 1 % k_trial and not q.get('no_trial') and not q.get('caption_exact')   # 24/12: a Reel Tal times himself goes to followers too
 if trial: params['trial_params'] = json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})
 print('trial reel' if trial else 'normal reel')
 if has_cover: params['cover_url'] = cover
@@ -144,7 +146,7 @@ print('processed'); print('caption:\n' + caption)
 if DRY: print('DRY_RUN: not published'); sys.exit(0)
 pub = call('POST', f'{API}/{U}/media_publish', {'creation_id': cid, 'access_token': T})
 link = call('GET', f"{API}/{pub['id']}?" + urllib.parse.urlencode({'fields': 'permalink', 'access_token': T})).get('permalink')
-posted.append({'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask, 'ab': ab, 'fmt': q.get('fmt'), 'slot': slot})
+posted.append({**({'claims': q['claims']} if q.get('claims') else {}), 'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask, 'ab': ab, 'fmt': q.get('fmt'), 'slot': slot})
 json.dump(posted, open(os.path.join(here, 'posted.json'), 'w'), indent=1)
 left = len(todo) - 1
 print('published', link, '|', left, 'reels left')

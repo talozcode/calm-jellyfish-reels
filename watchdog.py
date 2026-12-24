@@ -25,7 +25,8 @@ running = {r['path'].split('/')[-1] for r in gh('actions/runs?per_page=20')['wor
 RSLOTS = [tuple(int(x) for x in s.split(':')) for s in os.environ.get('SLOT_UTC', '1:12,17:12').split(',')]
 rslot = max(t for t in (now.replace(hour=h, minute=m, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h, m in RSLOTS) if t < now - dt.timedelta(minutes=30))
 last_reel = at(load('posted.json')[-1]['at'])
-if last_reel < rslot - dt.timedelta(minutes=5):
+claimed = any(p.get('claims') == f'{rslot:%Y-%m-%d %H:%M}' for p in load('posted.json')[-3:])   # 24/12/2026: an early Reel took this slot
+if last_reel < rslot - dt.timedelta(minutes=5) and not claimed:
     problems.append(f"Reel missing for the {rslot:%H:%M} UTC slot ({rslot + dt.timedelta(hours=7):%d/%m %H:%M} Bangkok); last one {ago(last_reel)}.")
     if 'post.yml' in running: actions.append('post.yml is already running.')
     elif os.environ.get('DRY') != '1':
@@ -47,7 +48,8 @@ YT_HOURS = [int(h) for h in os.environ.get('YT_HOURS', '1,17').split(',')]   # s
 slots = [now.replace(hour=h, minute=12, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in YT_HOURS]
 slot = max(s for s in slots if s < now - dt.timedelta(minutes=90))   # reported for one slot only: a missed Short is not retried
 shorts = load('yt_posted.json'); last_short = at(shorts[-1]['at']) if shorts else None
-if not last_short or last_short < slot - dt.timedelta(minutes=40):
+claimed_s = any(p.get('claims') == f'{slot:%Y-%m-%d %H:%M}' for p in load('posted.json')[-3:])
+if (not last_short or last_short < slot - dt.timedelta(minutes=40)) and not claimed_s:
     problems.append(f"YouTube Short missing for the {slot:%H:%M} UTC slot ({slot + dt.timedelta(hours=7):%d/%m %H:%M} Bangkok); last Short "
                     + (ago(last_short) if last_short else 'never') + '. It posts again at the next slot.')
 

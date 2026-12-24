@@ -1,5 +1,16 @@
 [
  {
+  "file": "snow-02-amber-jingle.mp4",
+  "kind": "tank",
+  "fmt": "xmas",
+  "on": "2026-12-24",
+  "slot": "night",
+  "claims": "2026-12-24 17:12",
+  "caption_exact": "It's snowing in the tank tonight ❄️🪼",
+  "tint": "amber",
+  "count": 6
+ },
+ {
   "file": "xmas-hat.mp4",
   "kind": "xmas",
   "fmt": "xmas",
