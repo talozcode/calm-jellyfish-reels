@@ -1055,7 +1055,9 @@
   "count": 0,
   "tint": "violet",
   "test": "violet, six, a different scene",
-  "ab": "B"
+  "ab": "B",
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-522.mp4",
@@ -1099,7 +1101,9 @@
   "count": 0,
   "tint": "amber",
   "test": "amber, five",
-  "ab": "B"
+  "ab": "B",
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-524.mp4",
@@ -1119,7 +1123,9 @@
   "thumb_offset": 6000,
   "count": 0,
   "tint": "amber",
-  "test": "amber, five, breath"
+  "test": "amber, five, breath",
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-523.mp4",
@@ -1129,7 +1135,9 @@
   "thumb_offset": 6000,
   "count": 0,
   "tint": "violet",
-  "test": "violet, eight"
+  "test": "violet, eight",
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-566.mp4",
@@ -1316,7 +1324,9 @@
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 Three, with soft piano.",
   "thumb_offset": 6000,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-659.mp4",
@@ -1333,7 +1343,9 @@
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 The light changing colour, very slowly.",
   "thumb_offset": 6000,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-510.mp4",
@@ -1357,7 +1369,9 @@
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 A full tank, strings playing.",
   "thumb_offset": 6000,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-516.mp4",
@@ -1389,7 +1403,9 @@
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "cuts-05.mp4",
@@ -1445,7 +1461,9 @@
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "cuts-10.mp4",
@@ -1453,7 +1471,9 @@
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "cuts-11.mp4",
@@ -1509,7 +1529,9 @@
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tint-02-v2.mp4",
@@ -1637,7 +1659,9 @@
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 Six, with the sound of a distant shore.",
   "thumb_offset": 6000,
-  "count": 0
+  "count": 0,
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  },
  {
   "file": "tank-519.mp4",
@@ -1671,6 +1695,8 @@
   "thumb_offset": 6000,
   "count": 0,
   "tint": "blue",
-  "test": "blue, the same scene and colour as tank-618 (posted 22/12): a repeat, kept for last"
+  "test": "blue, the same scene and colour as tank-618 (posted 22/12): a repeat, kept for last",
+  "hold": true,
+  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
  }
 ]
