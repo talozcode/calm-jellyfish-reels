@@ -848,7 +848,13 @@
   "at": "2026-12-15 09:13 UTC",
   "caption": "Relaxing jellyfish video to slow down with.\n\nSend this to someone who needs a calm minute.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #breathe #mindfulnessmeditation #selfcare #underwater",
   "overlay": "Send this to someone who had a long day",
-  "trial": false
+  "trial": false,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-338.mp4",
