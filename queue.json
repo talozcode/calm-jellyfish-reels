@@ -1047,7 +1047,7 @@
   "test": "violet, NINE jellyfish, short caption: the repost of tank-694 (damaged on Instagram 21/12, deleted 22/12). Does nine work like six?"
  },
  {
-  "file": "tank-544.mp4",
+  "file": "tank-544-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 A small crowd under violet light.",
@@ -1056,8 +1056,9 @@
   "tint": "violet",
   "test": "violet, six, a different scene",
   "ab": "B",
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "on": "2026-12-26",
+  "slot": "night",
+  "no_trial": true
  },
  {
   "file": "tank-522.mp4",
@@ -1093,7 +1094,7 @@
   "ab": "A"
  },
  {
-  "file": "tank-526.mp4",
+  "file": "tank-526-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 Amber light, like the end of a long afternoon.",
@@ -1101,9 +1102,7 @@
   "count": 0,
   "tint": "amber",
   "test": "amber, five",
-  "ab": "B",
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "ab": "B"
  },
  {
   "file": "tank-524.mp4",
@@ -1116,28 +1115,24 @@
   "test": "violet, five"
  },
  {
-  "file": "tank-650.mp4",
+  "file": "tank-650-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 Five, and almost silent.",
   "thumb_offset": 6000,
   "count": 0,
   "tint": "amber",
-  "test": "amber, five, breath",
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "test": "amber, five, breath"
  },
  {
-  "file": "tank-523.mp4",
+  "file": "tank-523-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 A bigger crowd under violet light.",
   "thumb_offset": 6000,
   "count": 0,
   "tint": "violet",
-  "test": "violet, eight",
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "test": "violet, eight"
  },
  {
   "file": "tank-566.mp4",
@@ -1319,14 +1314,12 @@
   "tint": "pink"
  },
  {
-  "file": "tank-506.mp4",
+  "file": "tank-506-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 Three, with soft piano.",
   "thumb_offset": 6000,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "tank-659.mp4",
@@ -1338,14 +1331,12 @@
   "tint": "amber"
  },
  {
-  "file": "tank-507.mp4",
+  "file": "tank-507-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 The light changing colour, very slowly.",
   "thumb_offset": 6000,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "tank-510.mp4",
@@ -1364,14 +1355,12 @@
   "count": 0
  },
  {
-  "file": "tank-514.mp4",
+  "file": "tank-514-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 A full tank, strings playing.",
   "thumb_offset": 6000,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "tank-516.mp4",
@@ -1398,14 +1387,12 @@
   "count": 0
  },
  {
-  "file": "cuts-03.mp4",
+  "file": "cuts-03-v2.mp4",
   "kind": "cuts",
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "cuts-05.mp4",
@@ -1456,24 +1443,20 @@
   "count": 0
  },
  {
-  "file": "cuts-09.mp4",
+  "file": "cuts-09-v2.mp4",
   "kind": "cuts",
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
-  "file": "cuts-10.mp4",
+  "file": "cuts-10-v2.mp4",
   "kind": "cuts",
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "cuts-11.mp4",
@@ -1524,14 +1507,12 @@
   "count": 0
  },
  {
-  "file": "cuts-17.mp4",
+  "file": "cuts-17-v2.mp4",
   "kind": "cuts",
   "fmt": "cuts",
   "tline": "Six moments from tonight's tank 🪼",
   "thumb_offset": 4500,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "tint-02-v2.mp4",
@@ -1654,14 +1635,12 @@
   "count": 0
  },
  {
-  "file": "tank-518.mp4",
+  "file": "tank-518-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 Six, with the sound of a distant shore.",
   "thumb_offset": 6000,
-  "count": 0,
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "count": 0
  },
  {
   "file": "tank-519.mp4",
@@ -1688,15 +1667,13 @@
   "count": 0
  },
  {
-  "file": "tank-521.mp4",
+  "file": "tank-521-v2.mp4",
   "kind": "tank",
   "fmt": "tank",
   "tline": "Tonight's Tank 🪼 A small crowd under blue light.",
   "thumb_offset": 6000,
   "count": 0,
   "tint": "blue",
-  "test": "blue, the same scene and colour as tank-618 (posted 22/12): a repeat, kept for last",
-  "hold": true,
-  "hold_reason": "one-frame black dot (24/12/2026, reels/check_dark_spots.py + looked at); re-record with the guarded page"
+  "test": "blue, the same scene and colour as tank-618 (posted 22/12): a repeat, kept for last"
  }
 ]
