@@ -821,7 +821,13 @@
   "permalink": "https://www.instagram.com/reel/Dg7IkO-tn01/",
   "at": "2026-12-14 09:30 UTC",
   "caption": "Relaxing jellyfish video to slow down with.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #jellyfishaquarium #mindfulmoments #stressrelief #deepsea",
-  "overlay": null
+  "overlay": null,
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  },
  {
   "file": "hook-335.mp4",
