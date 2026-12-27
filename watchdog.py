@@ -22,7 +22,7 @@ running = {r['path'].split('/')[-1] for r in gh('actions/runs?per_page=20')['wor
 # Reels (23/12/2026): by SLOT, not by gap. The two slots are 8 and 16 hours apart, so the old "more than 16.75 h since the last Reel" rule only
 # noticed a missed 08:12 Bangkok Reel 8.75 hours late. Now: the newest slot that started more than 30 minutes ago must have its Reel; if not, post.yml
 # is started once an hour until it has (post.py posts one Reel per slot, so a second start cannot post twice).
-RSLOTS = [tuple(int(x) for x in s.split(':')) for s in os.environ.get('SLOT_UTC', '1:12,17:12').split(',')]
+RSLOTS = [tuple(int(x) for x in s.split(':')) for s in os.environ.get('SLOT_UTC', '1:12,9:12,17:12').split(',')]   # 27/12/2026: 3 a day
 rslot = max(t for t in (now.replace(hour=h, minute=m, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h, m in RSLOTS) if t < now - dt.timedelta(minutes=30))
 last_reel = at(load('posted.json')[-1]['at'])
 claimed = any(p.get('claims') == f'{rslot:%Y-%m-%d %H:%M}' for p in load('posted.json')[-3:])   # 24/12/2026: an early Reel took this slot
@@ -44,7 +44,7 @@ for name, log, hours, wf in [('Story', 'storied.json', 4.75, 'stories.yml')]:
             except urllib.error.HTTPError as e: actions.append(f'Could not start {wf}: {e.code}.')
 
 # Shorts: the newest 11/17/23 UTC slot that ended more than 90 minutes ago must have a Short from within 40 minutes before it
-YT_HOURS = [int(h) for h in os.environ.get('YT_HOURS', '1,17').split(',')]   # same slots as post.yml
+YT_HOURS = [int(h) for h in os.environ.get('YT_HOURS', '1,9,17').split(',')]   # same slots as post.yml
 slots = [now.replace(hour=h, minute=12, second=0, microsecond=0) - dt.timedelta(days=d) for d in (0, 1) for h in YT_HOURS]
 slot = max(s for s in slots if s < now - dt.timedelta(minutes=90))   # reported for one slot only: a missed Short is not retried
 shorts = load('yt_posted.json'); last_short = at(shorts[-1]['at']) if shorts else None

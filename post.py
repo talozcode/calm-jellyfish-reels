@@ -50,7 +50,7 @@ def on_release(f):   # Tal 29/11/2026: a reel still rendering must not block pos
     except Exception: return False
 # Tal 19/12/2026 growth plan: the slot (feature 00:12 / night 08:12 Bangkok) and the Bangkok weekday pick the format (captions.json "schedule")
 bkk = (slot_start or _dt.datetime.fromtimestamp(now, _dt.timezone.utc)) + _dt.timedelta(hours=7)   # a late backup run still posts its own slot's format
-slot = os.environ.get('SLOT') or ('feature' if bkk.hour < 4 or bkk.hour >= 22 else 'night')
+slot = os.environ.get('SLOT') or ('feature' if bkk.hour < 4 or bkk.hour >= 22 else 'day' if 12 <= bkk.hour < 20 else 'night')   # 27/12/2026: 3 a day; 'day' (16:12 Bangkok) has no schedule, so it takes the queue in order
 day = os.environ.get('DAY') or bkk.strftime('%a')
 want = (caps.get('schedule') or {}).get(slot, {}).get(day, [])
 # Tal 20/12/2026: a Reel with "on": "YYYY-MM-DD" (Bangkok date) and optional "slot" posts only in that slot on that day (the Santa hat Reel: Christmas Eve evening in Europe = 00:12 Bangkok on 25/12) and is kept out of every other pick
