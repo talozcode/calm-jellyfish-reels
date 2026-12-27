@@ -115,6 +115,18 @@ ab = q.get('ab') or 'ABBA'[n % 4]   # 22/12/2026: a queue item may fix its capti
 if os.environ.get('NO_AB') != '1' and ab == 'B' and follow and q['file'] not in couple_order and q.get('fmt') == 'tank':   # 19/12: the test runs only inside Tonight's Tank
     caption = f"{first}\n\n{follow}" + ' '.join('#' + t for t in tags); ask = None
 else: ab = 'A'
+# Tal 26/12/2026: "people react good to instructions"; three asks (send, follow, visit), each with its own three lines, rotating so none repeats
+cta = None
+if caps.get('cta') and not q.get('caption_exact') and q['file'] not in couple_order and q.get('fmt') not in ('choice', 'winner'):
+    kinds = ['send', 'follow', 'visit']
+    last = next((x.get('cta') for x in reversed(posted) if x.get('cta')), None)
+    cta = kinds[(kinds.index(last['kind']) + 1) % 3] if last else 'send'
+    used = sum(1 for x in posted if (x.get('cta') or {}).get('kind') == cta)
+    cta_text = caps['cta'][cta][used % 3]
+    sets = (caps.get('hashtag_sets_v2') or {}).get('sets')
+    if sets and not q.get('tags'): tags = sets[n % len(sets)]
+    caption = f"{first}\n\n{cta_text}\n\n" + ' '.join('#' + t for t in tags); ask = None
+    cta = {'kind': cta, 'text': cta_text}
 if q.get('caption_exact'): caption = q['caption_exact']; ask = None   # 24/12/2026 Tal: "It's snowing in the tank tonight ❄️🪼" this only
 url = f"https://github.com/{REPO}/releases/download/reels/{q['file']}"
 params = {'media_type': 'REELS', 'video_url': url, 'caption': caption, 'share_to_feed': 'true',
@@ -146,7 +158,7 @@ print('processed'); print('caption:\n' + caption)
 if DRY: print('DRY_RUN: not published'); sys.exit(0)
 pub = call('POST', f'{API}/{U}/media_publish', {'creation_id': cid, 'access_token': T})
 link = call('GET', f"{API}/{pub['id']}?" + urllib.parse.urlencode({'fields': 'permalink', 'access_token': T})).get('permalink')
-posted.append({**({'claims': q['claims']} if q.get('claims') else {}), 'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask, 'ab': ab, 'fmt': q.get('fmt'), 'slot': slot})
+posted.append({**({'claims': q['claims']} if q.get('claims') else {}), 'file': q['file'], 'media_id': pub['id'], 'permalink': link, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'caption': caption, 'overlay': overlay, 'trial': trial, 'ask': ask, 'cta': cta, 'ab': ab, 'fmt': q.get('fmt'), 'slot': slot})
 json.dump(posted, open(os.path.join(here, 'posted.json'), 'w'), indent=1)
 left = len(todo) - 1
 print('published', link, '|', left, 'reels left')

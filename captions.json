@@ -252,5 +252,70 @@
   "T23": "Tonight's Tank 🪼 A bigger crowd under violet light.",
   "T24": "Tonight's Tank 🪼 Five under violet light.",
   "status": "approved by Tal 21/12/2026"
+ },
+ "cta": {
+  "status": "DRAFT 26/12/2026, shown to Tal. Tal: 'people react good to instructions' and 'the three should have their own three so its not repeating'. Rotation send > follow > visit by posted count; line within a kind rotates on its own count.",
+  "send": [
+   "Send this to someone who needs a slow minute 🪼",
+   "Know someone who's had a long day? Send them this.",
+   "Send this to the friend who never switches off."
+  ],
+  "follow": [
+   "Follow for tomorrow's tank 🪼",
+   "Follow along. Tomorrow's tank is a surprise.",
+   "Follow if you want to see what's swimming tomorrow."
+  ],
+  "visit": [
+   "You can drag these around. Link in bio 🪼",
+   "It's a real website: pick one up. Link in bio.",
+   "Open it on your phone and drag one. Link in bio."
+  ]
+ },
+ "hashtag_sets_v2": {
+  "status": "DRAFT 26/12/2026: fresh sets, replaces hashtag_sets and couple_hashtags when approved",
+  "sets": [
+   [
+    "jellyfish",
+    "jellyfishtank",
+    "bioluminescence",
+    "calmvibes",
+    "nightroutine"
+   ],
+   [
+    "relaxingvisuals",
+    "windingdown",
+    "sleepmusic",
+    "jellyfish",
+    "oddlysatisfying"
+   ],
+   [
+    "ambientvibes",
+    "cozyvibes",
+    "quietmoments",
+    "deepbreath",
+    "jellyfish"
+   ],
+   [
+    "aquariumlife",
+    "glowingjellyfish",
+    "slowliving",
+    "destress",
+    "jellyfish"
+   ],
+   [
+    "webgl",
+    "creativecoding",
+    "interactiveart",
+    "generativeart",
+    "jellyfish"
+   ],
+   [
+    "selfcarenight",
+    "unwind",
+    "mentalbreak",
+    "softlife",
+    "jellyfish"
+   ]
+  ]
  }
 }
