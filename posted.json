@@ -1557,5 +1557,28 @@
    "audio_s": 18.11,
    "ok": true
   }
+ },
+ {
+  "file": "kaleido-02.mp4",
+  "media_id": "18125252492103252",
+  "permalink": "https://www.instagram.com/reel/DhgLk-2K1Nt/",
+  "at": "2026-12-28 18:48 UTC",
+  "caption": "A kaleidoscope of jellyfish \ud83e\udebc\n\nSend this to the friend who never switches off.\n\n#webgl #creativecoding #interactiveart #generativeart #jellyfish",
+  "overlay": null,
+  "trial": false,
+  "ask": null,
+  "cta": {
+   "kind": "send",
+   "text": "Send this to the friend who never switches off."
+  },
+  "ab": "A",
+  "fmt": "kaleido",
+  "slot": "feature",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  }
 ]
