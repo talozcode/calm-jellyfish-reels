@@ -1476,5 +1476,28 @@
    "audio_s": 18.11,
    "ok": true
   }
+ },
+ {
+  "file": "tank-526-v2.mp4",
+  "media_id": "17924072976469683",
+  "permalink": "https://www.instagram.com/reel/DheS0QxBcgv/",
+  "at": "2026-12-28 01:12 UTC",
+  "caption": "Tonight's Tank \ud83e\udebc Amber light, like the end of a long afternoon.\n\nKnow someone who's had a long day? Send them this.\n\n#relaxingvisuals #windingdown #sleepmusic #jellyfish #oddlysatisfying",
+  "overlay": null,
+  "trial": false,
+  "ask": null,
+  "cta": {
+   "kind": "send",
+   "text": "Know someone who's had a long day? Send them this."
+  },
+  "ab": "B",
+  "fmt": "tank",
+  "slot": "night",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.12,
+   "ok": true
+  }
  }
 ]
