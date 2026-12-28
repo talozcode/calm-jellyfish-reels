@@ -1544,6 +1544,12 @@
   },
   "ab": "A",
   "fmt": "tank",
-  "slot": "feature"
+  "slot": "feature",
+  "ig_check": {
+   "frames": 540,
+   "video_s": 18.0,
+   "audio_s": 18.11,
+   "ok": true
+  }
  }
 ]
