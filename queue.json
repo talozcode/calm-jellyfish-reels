@@ -1,5 +1,18 @@
 [
  {
+  "file": "grow-05-violet.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Ten of them, in no hurry at all.",
+  "thumb_offset": 15000,
+  "count": 10,
+  "tint": "violet",
+  "on": "2026-12-29",
+  "slot": "feature",
+  "ab": "A",
+  "no_trial": true
+ },
+ {
   "file": "snow-02-amber-jingle.mp4",
   "kind": "tank",
   "fmt": "xmas",
