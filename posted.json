@@ -765,7 +765,13 @@
   "permalink": "https://www.instagram.com/reel/Dg1GF36sLnf/",
   "at": "2026-12-12 01:13 UTC",
   "caption": "Send this to your soulmate\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #couplegoals #soulmate #relaxingvideo #mindfulness",
-  "overlay": "Send this to your soulmate"
+  "overlay": "Send this to your soulmate",
+  "ig_check": {
+   "frames": 1800,
+   "video_s": 60.0,
+   "audio_s": 60.12,
+   "ok": true
+  }
  },
  {
   "file": "couple-039.mp4",
