@@ -1,5 +1,31 @@
 [
  {
+  "file": "grow-06-blue.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Ten of them, in no hurry at all.",
+  "thumb_offset": 16000,
+  "count": 10,
+  "tint": "blue",
+  "on": "2026-12-31",
+  "slot": "feature",
+  "ab": "A",
+  "no_trial": true
+ },
+ {
+  "file": "grow-07-amber.mp4",
+  "kind": "tank",
+  "fmt": "tank",
+  "tline": "Tonight's Tank 🪼 Amber light, like the end of a long afternoon.",
+  "thumb_offset": 16000,
+  "count": 10,
+  "tint": "amber",
+  "on": "2027-01-03",
+  "slot": "feature",
+  "ab": "A",
+  "no_trial": true
+ },
+ {
   "file": "grow-05-violet.mp4",
   "kind": "tank",
   "fmt": "tank",
