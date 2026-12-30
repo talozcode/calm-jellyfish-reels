@@ -741,7 +741,13 @@
   "permalink": "https://www.instagram.com/reel/DgyjW-gzdgw/",
   "at": "2026-12-11 01:31 UTC",
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #relaxingmusic #sleepvideo #mindfulness #anxietyrelief",
-  "overlay": "Send this to someone who needs a quiet minute"
+  "overlay": "Send this to someone who needs a quiet minute",
+  "ig_check": {
+   "frames": 1800,
+   "video_s": 60.0,
+   "audio_s": 60.12,
+   "ok": true
+  }
  },
  {
   "file": "reel-297.mp4",
