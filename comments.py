@@ -10,7 +10,10 @@ Self-test of the matching, no network: python3 comments.py test"""
 import os, re, sys, json, time, calendar, urllib.request, urllib.parse, urllib.error
 ME = 'calm_jellyfish'
 C1, C2, C3 = "thank you, I'm really glad it helped 🤍", "I'll put that in a tank 🪼", "that one's my favourite too 🌙"     # Tal 19/12/2026 approved C1-C5 (maker voice)
-C4, C5 = "I'm glad you found it. It's there whenever you need it 🌊", 'thank you for watching it with me 🫧'
+C4 = "I'm glad you found it. It's there whenever you need it 🌊"
+# 01/01/2027 Tal: the replies all said "thank you for watching it with me", "very bot-like". Praise now gets one of many short, varied lines (picked by comment id).
+C5 = ['glad you like it 🪼', 'haha thank you 🫧', 'that made my day 🤍', 'you have good taste 😄🪼', 'so happy you stopped by 💙', 'aw, thank you 🌊',
+      'this one was fun to make 🫧', 'thanks for saying so 🪼', 'appreciate you 🤍', 'love that you like it ✨', 'you made me smile 🫧', 'thank you, enjoy the night 🌙']
 ASKED = {'name': ['love that name 🫧', 'ok that suits them 😂🪼', 'adding it to the list 🫧'],
          'which': ['good pick 🪼💗', 'love that one 💙', 'ooh good choice 🪼'],
          'colour': ['love that colour for today ✨', 'good one 💙🫧', 'ooh noted 🩷🪼']}
@@ -35,7 +38,7 @@ def pick(text, ask, cid='0'):
     if NEEDED.search(t): return C4
     if FAV.search(t): return C3
     if HELPED.search(t): return C1
-    if PRAISE.search(t): return C5
+    if PRAISE.search(t): return C5[k % len(C5)]
     return None
 
 if sys.argv[1:] == ['test']:
@@ -47,7 +50,7 @@ if sys.argv[1:] == ['test']:
              ('x' * 130 + ' beautiful', None, None), ('', None, None)]
     bad = 0
     for text, ask, want in cases:
-        got = pick(text, ask, 'c1'); ok = (got in ASKED.get(ask, [])) if want == 'ASKED' else got == want
+        got = pick(text, ask, 'c1'); ok = (got in ASKED.get(ask, [])) if want == 'ASKED' else (got in C5 if want is C5 else got == want)
         bad += not ok; print('ok ' if ok else 'BAD', repr(text[:50]), ask, '->', got)
     print('self-test', 'FAILED' if bad else 'passed', f'({len(cases) - bad} of {len(cases)})'); sys.exit(1 if bad else 0)
 
