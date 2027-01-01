@@ -51,7 +51,7 @@ def overlay_for(f):
     if q.get('fmt'):   # Tal 19/12/2026 growth plan: the queue entry says its format; Tonight's Tank has no text, the others carry one approved line (captions.json "lines")
         code = q.get('line')
         if q['fmt'] == 'tank':   # Tal 21/12/2026 "add the line": a small "A different tank every night" for the first 6 s, high and clear of the jellyfish
-            return os.path.join(here, 'overlays', 'TANK-v2.png'), 'A different tank every night'
+            return None, None   # 01/01/2027 Tal: the line "A different tank every night" is useless, no more; Tonight's Tank is text-free again
         if not code: return None, None
         return os.path.join(here, 'overlays', f'{code}.png'), caps['lines'][code]
     lines = caps.get('overlays') or []
