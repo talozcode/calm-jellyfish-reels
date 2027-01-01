@@ -701,7 +701,13 @@
   "permalink": "https://www.instagram.com/reel/DgvhCGssueh/",
   "at": "2026-12-09 21:13 UTC",
   "caption": "Calming jellyfish close up, with soft ambient music.\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #breathe #mindfulnessmeditation #selfcare #underwater",
-  "overlay": "Leave this on while you study"
+  "overlay": "Leave this on while you study",
+  "ig_check": {
+   "frames": 1800,
+   "video_s": 60.0,
+   "audio_s": 60.12,
+   "ok": true
+  }
  },
  {
   "file": "reel-293.mp4",
