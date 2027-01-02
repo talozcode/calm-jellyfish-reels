@@ -685,7 +685,13 @@
   "permalink": "https://www.instagram.com/reel/Dgumr4iC4V6/",
   "at": "2026-12-09 12:43 UTC",
   "caption": "Two of us, side by side\n\nFollow @calm_jellyfish for a calm minute, every day.\n\nThe full live aquarium is free at calmjellyfish.com (link in bio).\n\n#jellyfish #love #couple #relaxation #oceanlife",
-  "overlay": "Two of us, side by side"
+  "overlay": "Two of us, side by side",
+  "ig_check": {
+   "frames": 1800,
+   "video_s": 60.0,
+   "audio_s": 60.12,
+   "ok": true
+  }
  },
  {
   "file": "reel-291.mp4",
